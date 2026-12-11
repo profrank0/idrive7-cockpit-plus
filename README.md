@@ -1,3 +1,8 @@
+> **Install Cockpit+ (EN/RO) from MGU Store:** add the catalog URL
+> `https://raw.githubusercontent.com/profrank0/idrive7-cockpit-plus/main/mgu-catalog/catalog.json`
+> as a source. Everything needed (Cockpit+, cluster-render, waze-on-cluster, cockpit-fullview, Maps on cluster)
+> is in [`mgu-catalog/`](mgu-catalog/README.md), with the install steps in English and Romanian.
+
 <img src="apps/id7_cockpit_plus/icon.png" width="76" align="right" alt="Cockpit+">
 
 # Cockpit+ for BMW iDrive 7 (`id7_cockpit_plus`)
