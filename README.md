@@ -32,33 +32,53 @@ Everything needed to install it is in this repository: add `profrank0/idrive7-co
 
 ### Install
 
-1. Connect the head unit to Wi-Fi or a phone hotspot and open **MGU Store → Settings → Sources**.
-2. Add this repository as a source:
+**Quick start**
 
-   ```text
-   profrank0/idrive7-cockpit-plus
-   ```
+1. **MGU Store → Settings → Sources** → add `profrank0/idrive7-cockpit-plus` (branch `main`).
+2. If the car already has `cluster-render` or `waze-on-cluster` from another source, remove them first
+   (see below).
+3. Install **Cockpit+ (EN/RO)**, then restart iDrive.
 
-   on its default branch (`main`). The Store reads `mgu-repo.json`: the tools and Maps on cluster come prebuilt from
-   [`prebuilt/`](prebuilt), and the car builds Cockpit+ from this source (it needs the Store's Python, installed with
-   the updater).
+The car must be online (Wi-Fi or a phone hotspot). The Store reads `mgu-repo.json`: the tools and Maps on cluster come
+prebuilt from [`prebuilt/`](prebuilt), and the car builds Cockpit+ from this source (with the Store's Python,
+installed with the updater). Then, in the car's settings: **Instrument cluster → Central display area → Map view**.
 
-   Or add the catalog URL (HTTPS), where nothing is built on the car:
+#### Already have Waze on cluster / Maps on cluster (robertnisipeanu or another source)?
 
-   ```text
-   https://raw.githubusercontent.com/profrank0/idrive7-cockpit-plus/main/mgu-catalog/catalog.json
-   ```
+MGU Store's default source (robertnisipeanu), Hyperionism and TheoneLT83 all publish **Cluster renderer**
+(`cluster-render`), **Maps on cluster** the tool (`waze-on-cluster`) and **Maps on cluster** the app
+(`robertn_waze_cluster`) under the **same ids**. A car can have only one of each, and the Store updates each only from
+the source that installed it. Cockpit+ needs this repository's versions (`cluster-render` 2.9.9,
+`waze-on-cluster` 2.9.7), so:
 
-   No internet in the car: copy the `mgu-catalog` folder to a USB stick as `mgu-repo/cockpit/` and open
-   **MGU Store → USB**.
-3. If the car already has `cluster-render`, `waze-on-cluster` or **Maps on cluster** from another source
-   (robertnisipeanu, Hyperionism, TheoneLT83), remove them first in **MGU Store → Installed**, in this order:
-   Maps on cluster (app), `waze-on-cluster`, `cluster-render`. The ids are the same, so only one of each can be
-   installed.
-4. Install **Cockpit+ (EN/RO)**. The Store installs `cluster-render`, `waze-on-cluster` and `cockpit-fullview` first.
-   Optional: **Maps on cluster** (CarPlay / Android Auto patch control).
-5. Restart the head unit once (hold the volume knob for about 30 seconds).
-6. Car settings: **Instrument cluster → Central display area → Map view**.
+1. **MGU Store → Installed** → remove, in this order:
+   1. **Cockpit+** (if installed from another source)
+   2. **Maps on cluster** (the app)
+   3. **Cockpit+ FullView Companion** (if installed from another source)
+   4. **Maps on cluster** (the tool, `waze-on-cluster`)
+   5. **Cluster renderer** (`cluster-render`)
+2. **Keep** everything else: **MGU Store**, **Deploy tool**, **Renderer** (`mgu-render`), **Python**, **Updater**,
+   **App privacy**, **Internet uplink**, **Controller gate** and your other apps. Never remove `mgu-store` or
+   `mgu-deploy`.
+3. Add `profrank0/idrive7-cockpit-plus` as a source and install **Cockpit+ (EN/RO)**: the Store installs
+   `cluster-render`, `waze-on-cluster` and `cockpit-fullview` from this repository first. Optional: **Maps on
+   cluster** (the app) from this repository too, to control the CarPlay / Android Auto patch.
+4. Restart iDrive (hold the volume knob for about 30 seconds).
+
+After this, the other sources' rows for these components show **Not installable**: that is expected (the installed
+ones belong to this repository). You can remove the other source in **Settings → Sources** if you don't use any
+other app from it. To go back, remove the same components and install them from the other source.
+
+#### Other ways to install
+
+- **Catalog URL** (HTTPS; nothing is built on the car), as a source in **Settings → Sources**:
+
+  ```text
+  https://raw.githubusercontent.com/profrank0/idrive7-cockpit-plus/main/mgu-catalog/catalog.json
+  ```
+
+- **USB stick** (no internet in the car): copy the [`mgu-catalog`](mgu-catalog) folder to the stick as
+  `mgu-repo/cockpit/` and open **MGU Store → USB**.
 
 ### Components
 
@@ -121,31 +141,52 @@ Ce aduce această versiune față de Cockpit+ 0.9.26 (Hyperionism):
 
 ### Instalare
 
-1. Conectează mașina la internet (Wi-Fi sau hotspot de pe telefon) și deschide **MGU Store → Settings → Sources**.
-2. Adaugă ca sursă acest repo:
+**Pe scurt**
 
-   ```text
-   profrank0/idrive7-cockpit-plus
-   ```
+1. **MGU Store → Settings → Sources** → adaugă `profrank0/idrive7-cockpit-plus` (branch `main`).
+2. Dacă mașina are deja `cluster-render` sau `waze-on-cluster` din altă sursă, șterge-le întâi (vezi mai jos).
+3. Instalează **Cockpit+ (EN/RO)**, apoi repornește iDrive.
 
-   pe branch-ul implicit (`main`). Tool-urile și Maps on cluster vin gata compilate din [`prebuilt/`](prebuilt), iar
-   mașina construiește Cockpit+ din sursă (are nevoie de Python-ul din MGU Store, instalat cu updater-ul).
+Mașina trebuie să fie online (Wi-Fi sau hotspot de pe telefon). Tool-urile și Maps on cluster vin gata compilate din
+[`prebuilt/`](prebuilt), iar mașina construiește Cockpit+ din sursă (cu Python-ul din MGU Store, instalat cu
+updater-ul). La final, în setările mașinii: **Instrument cluster → Central display area → Map view**.
 
-   Sau adaugă adresa catalogului (HTTPS), unde mașina nu construiește nimic:
+#### Ai deja Waze on cluster / Maps on cluster (de la robertnisipeanu sau din altă sursă)?
 
-   ```text
-   https://raw.githubusercontent.com/profrank0/idrive7-cockpit-plus/main/mgu-catalog/catalog.json
-   ```
+Sursa implicită a MGU Store (robertnisipeanu), Hyperionism și TheoneLT83 publică toate **Cluster renderer**
+(`cluster-render`), **Maps on cluster** tool-ul (`waze-on-cluster`) și **Maps on cluster** aplicația
+(`robertn_waze_cluster`) **cu aceleași nume interne**. Pe mașină poate exista doar câte una din fiecare, iar Store-ul o
+actualizează doar din sursa de unde a instalat-o. Cockpit+ are nevoie de versiunile din acest repo (`cluster-render`
+2.9.9, `waze-on-cluster` 2.9.7), deci:
 
-   Fără internet în mașină: copiază folderul `mgu-catalog` pe un stick ca `mgu-repo/cockpit/` și deschide
-   **MGU Store → USB**.
-3. Dacă mașina are deja `cluster-render`, `waze-on-cluster` sau **Maps on cluster** din altă sursă (robertnisipeanu,
-   Hyperionism, TheoneLT83), șterge-le întâi din **MGU Store → Installed**, în ordinea: Maps on cluster (aplicația),
-   `waze-on-cluster`, `cluster-render`.
-4. Instalează **Cockpit+ (EN/RO)**. Store-ul aduce singur `cluster-render`, `waze-on-cluster` și `cockpit-fullview`.
-   Opțional: **Maps on cluster**.
-5. Repornește iDrive o dată (ține apăsat butonul de volum cam 30 de secunde).
-6. În setările mașinii: **Instrument cluster → Central display area → Map view**.
+1. **MGU Store → Installed** → șterge, în ordinea asta:
+   1. **Cockpit+** (dacă e instalat din altă sursă)
+   2. **Maps on cluster** (aplicația)
+   3. **Cockpit+ FullView Companion** (dacă e instalat din altă sursă)
+   4. **Maps on cluster** (tool-ul, `waze-on-cluster`)
+   5. **Cluster renderer** (`cluster-render`)
+2. **Păstrează** tot restul: **MGU Store**, **Deploy tool**, **Renderer** (`mgu-render`), **Python**, **Updater**,
+   **App privacy**, **Internet uplink**, **Controller gate** și celelalte aplicații. Nu șterge niciodată `mgu-store`
+   sau `mgu-deploy`.
+3. Adaugă sursa `profrank0/idrive7-cockpit-plus` și instalează **Cockpit+ (EN/RO)**: Store-ul aduce întâi singur
+   `cluster-render`, `waze-on-cluster` și `cockpit-fullview` din acest repo. Opțional: și **Maps on cluster**
+   (aplicația) din acest repo, pentru controlul patch-ului CarPlay / Android Auto.
+4. Repornește iDrive (ține apăsat butonul de volum cam 30 de secunde).
+
+După asta, la celelalte surse componentele astea apar **Not installable**: e normal (cele instalate țin de acest
+repo). Poți șterge cealaltă sursă din **Settings → Sources** dacă nu mai folosești nimic din ea. Ca să revii, ștergi
+aceleași componente și le instalezi din cealaltă sursă.
+
+#### Alte variante de instalare
+
+- **Adresa catalogului** (HTTPS; mașina nu construiește nimic), ca sursă în **Settings → Sources**:
+
+  ```text
+  https://raw.githubusercontent.com/profrank0/idrive7-cockpit-plus/main/mgu-catalog/catalog.json
+  ```
+
+- **Stick USB** (fără internet în mașină): copiază folderul [`mgu-catalog`](mgu-catalog) pe stick ca
+  `mgu-repo/cockpit/` și deschide **MGU Store → USB**.
 
 ### Bine de știut
 
