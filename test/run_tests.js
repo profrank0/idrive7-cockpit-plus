@@ -3307,7 +3307,18 @@ function inBox(x, y, box) {
 
         const mguRepo = JSON.parse(fs.readFileSync(path.join(ROOT, 'mgu-repo.json'), 'utf8'));
         assert.strictEqual(mguRepo.schema, 1);
-        assert(Array.isArray(mguRepo.components) && mguRepo.components.length === 2);
+        // EN/RO fork: the repo tree also lists the prebuilt tools and Maps on cluster (prebuilt/), so adding the
+        // repository by name installs everything.
+        assert(Array.isArray(mguRepo.components) && mguRepo.components.length === 6);
+        for (const id of ['cluster-render', 'waze-on-cluster', 'mgu-render', 'cockpit-fullview']) {
+            const t = mguRepo.components.find((c) => c.id === id);
+            assert(t && t.kind === 'tool' && t.path === 'prebuilt/' + id, id + ' must be a prebuilt tool');
+            const comp = JSON.parse(fs.readFileSync(path.join(ROOT, t.path, 'component.json'), 'utf8'));
+            assert.strictEqual(comp.version, t.version, id + ' version');
+            for (const f of comp.files || []) assert(fs.existsSync(path.join(ROOT, t.path, f.from || f.path)), id + ': ' + f.path);
+        }
+        const mapsApp = mguRepo.components.find((c) => c.id === 'robertn_waze_cluster');
+        assert(mapsApp && fs.existsSync(path.join(ROOT, mapsApp.path, 'mgu-app.json')));
         const repoTool = mguRepo.components.find((c) => c.id === 'cockpit-fullview');
         const repoApp = mguRepo.components.find((c) => c.id === 'id7_cockpit_plus');
         assert(repoTool && repoTool.kind === 'tool' && fs.existsSync(path.join(ROOT, repoTool.path, 'component.json')));
