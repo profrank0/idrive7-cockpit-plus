@@ -13,6 +13,9 @@ Everything needed to install Cockpit+ on a BMW with iDrive 7 (MGU) from MGU Stor
 
 ## Install
 
+The simplest: add `profrank0/idrive7-cockpit-plus` as a source (the repository's `mgu-repo.json` lists the same
+components, the tools prebuilt in `prebuilt/`). This catalog is the alternative where nothing is built on the car:
+
 1. MGU Store -> Settings -> Sources -> add the catalog URL (HTTPS):
 
    ```
