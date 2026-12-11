@@ -1,0 +1,746 @@
+# English<TAB>Romana (fara diacritice). Doar text afisat; nu se schimba campuri de protocol sau valori de setari.
+GEARBOX	CUTIE VITEZE
+DEMO	DEMO
+EST.	EST.
+OK	OK
+READY	GATA
+OIL	ULEI
+COOLANT	LICHID RACIRE
+RPM	RPM
+SPEED	VITEZA
+POWER	PUTERE
+TORQUE	CUPLU
+PEAK	MAXIM
+FROM	DE LA
+WHEN	CAND
+DATE	DATA
+STATUS	STARE
+VALUE	VALOARE
+READ	CITIRE
+REPLY	RASPUNS
+TEMP	TEMP
+RANGE	AUTONOMIE
+HV BATTERY	BATERIE HV
+CHARGING	INCARCARE
+FRONT	FATA
+FL	FS
+FR	FD
+RL	SS
+RR	SD
+LATE	TARZIU
+COLD	RECE
+AVG	MED
+STOPPED	OPRIT
+FINISHED	TERMINAT
+LATERAL	LATERAL
+LONGITUDINAL	LONGITUDINAL
+LEFT	STANGA
+RIGHT	DREAPTA
+ACCEL	ACCEL
+BRAKE	FRANA
+ACC	ACC
+TOP	SUS
+MIN	MIN
+DME 2	DME 2
+LAST	ULTIMUL
+ELECTRIC	ELECTRIC
+ACTIVE	ACTIV
+WARNING LAMP	MARTOR AVERTIZARE
+PENDING	IN ASTEPTARE
+STORED	MEMORAT
+HISTORY	ISTORIC
+FAULTS	ERORI
+CELLS	CELULE
+CHARGE	INCARCARE
+DRIVING	CONDUS
+DRAWING	CONSUM
+REGEN	REGEN
+IDLE	REPAUS
+READING	CITIRE
+NO DIAGNOSTIC LINK	FARA LEGATURA DE DIAGNOZA
+NO REPLY	FARA RASPUNS
+NET	NET
+USED	CONSUMAT
+CLIMATE	CLIMATIZARE
+HYBRID	HIBRID
+TEMPERATURE	TEMPERATURA
+DONE	GATA
+OEM	OEM
+HOLDS	RETINERI
+TOTAL	TOTAL
+REQUESTED	CERUT
+TARGET	TINTA
+CLOSED	INCHIS
+ERROR	EROARE
+MAP	HARTA
+NONE	NIMIC
+OFF	OPRIT
+OPEN	DESCHIS
+SIM	SIM
+UNKNOWN	NECUNOSCUT
+CLOSE	INCHIDE
+ON	PORNIT
+ALL UNITS	TOATE UNITATILE
+LIVE	LIVE
+PAUSED	PAUZA
+CURRENT	CURENT
+VOLTAGE	TENSIUNE
+LOW	SCAZUT
+ENGINE	MOTOR
+SHOWS	ARATA
+LOOK	ASPECT
+GAUGE	INDICATOR
+READOUTS	VALORI
+ALERTS	ALERTE
+PLACE	POZITIE
+LABELS	ETICHETE
+LIGHTS	LUMINI
+TEMPS	TEMPERATURI
+ARROWS	SAGETI
+UNIT	UNITATE
+PARTS	PARTI
+MOVE	MUTA
+SIZE	MARIME
+RESET	RESETARE
+CAR	MASINA
+HUD	HUD
+MPG (US)	MPG (SUA)
+TRIP & POWERTRAIN	TRASEU SI PROPULSIE
+EV RANGE	AUTONOMIE EV
+EFFICIENCY	EFICIENTA
+FUEL RANGE	AUTONOMIE
+TRIP DIST	DISTANTA
+HV BATT	BAT. HV
+INTAKE	ADMISIE
+12V AUX	12V AUX
+TIRE PRESSURE & TEMP	PRESIUNE SI TEMP. ANVELOPE
+ENGINE OIL	ULEI MOTOR
+12V VOLTS	12V TENSIUNE
+12V CHARGE	12V INCARCARE
+CHARGING  -  PRECOND	INCARCARE  -  PRECOND
+CHARGING  -  LOCKED	INCARCARE  -  BLOCAT
+EST. FINISH	FINAL EST.
+HV PACK	BATERIE HV
+BATT TEMP	TEMP. BAT.
+CABIN	INTERIOR
+CL	LR
+GBX	CTV
+VEHICLE ALERT	ALERTA VEHICUL
+TIRE PRESSURE LOW	PRESIUNE ANVELOPA SCAZUTA
+TIRE PRESSURE CRITICAL	PRESIUNE ANVELOPA CRITICA
+TIRE FLAT - CRITICAL	PANA - CRITIC
+TIRE TEMP HIGH	TEMP. ANVELOPA RIDICATA
+TIRE TEMP CRITICAL	TEMP. ANVELOPA CRITICA
+GEARBOX OIL HOT	ULEI CUTIE FIERBINTE
+GEARBOX TEMP CRITICAL	TEMP. CUTIE CRITICA
+12V BATTERY LOW	BATERIE 12V SCAZUTA
+12V BATTERY CRITICAL	BATERIE 12V CRITICA
+12V VOLTAGE CRITICAL	TENSIUNE 12V CRITICA
+LIVE AUDIO	AUDIO LIVE
+BAT	BAT
+SOC	SOC
+TRIP AVG	MEDIE TRASEU
+Redline	Zona rosie
+Service	Service
+Settings	Setari
+Version	Versiune
+Next page	Pagina urmatoare
+Previous page	Pagina anterioara
+Current	Curent
+Engine	Motor
+Chassis	Sasiu
+M Red	M Rosu
+M Tricolour	M Tricolor
+Ice White	Alb gheata
+Night Amber	Chihlimbar de noapte
+Demo data	Date demo
+Auto	Auto
+Always	Mereu
+Never	Niciodata
+On	Pornit
+Off	Oprit
+No	Nu
+Show	Arata
+Hide	Ascunde
+Speed	Viteza
+Temperature unit	Unitate temperatura
+Pressure unit	Unitate presiune
+Temperature	Temperatura
+Units	Unitati
+metres	metri
+feet	picioare
+Renderer	Randare
+Standard	Standard
+Boost	Presiune turbo
+Play	Porneste
+Continue	Continua
+Turn right	Vireaza dreapta
+Stand	Stai
+Run	Alearga
+Slow	Lent
+Fast	Rapid
+Ready	Gata
+Oil	Ulei
+Coolant	Lichid racire
+Engine oil	Ulei motor
+Gearbox oil	Ulei cutie
+Ambient	Exterior
+Tyres	Anvelope
+Power	Putere
+Torque	Cuplu
+Front	Fata
+Rear	Spate
+no diagnostic link	fara legatura de diagnoza
+target	tinta
+max	max
+min	min
+from	de la
+raw	brut
+front	fata
+Recording	Inregistrare
+Peak	Maxim
+History	Istoric
+stop	stop
+error	eroare
+Now	Acum
+Range	Autonomie
+Diagnostics	Diagnoza
+Signals	Semnale
+Driving	Condus
+Charge	Incarcare
+Totals	Totaluri
+Holds	Retineri
+no reply	fara raspuns
+now	acum
+battery temp	temp. baterie
+rear L	spate S
+rear R	spate D
+driver	sofer
+available	disponibil
+Faults	Erori
+No answer	Niciun raspuns
+no answer	niciun raspuns
+faults	erori
+fault	eroare
+info	info
+more	mai mult
+stored	memorat
+Head unit	Unitate centrala
+DME engine	DME motor
+EGS gearbox	EGS cutie viteze
+BDC body	BDC caroserie
+BDC gateway	BDC gateway
+ATM telematics	ATM telematica
+KOMBI cluster	KOMBI bord
+ACSM airbag	ACSM airbag
+DSC brakes	DSC frane
+DSC brake booster	DSC servofrana
+EPS steering	EPS directie
+EME e-motor	EME motor electric
+SME HV battery	SME baterie HV
+OBC charger	OBC incarcator
+IHKA climate	IHKA climatizare
+RAM audio	RAM audio
+ZBE controller	ZBE controler
+GWS gear selector	GWS selector viteze
+VTG xDrive	VTG xDrive
+KAFAS camera	KAFAS camera
+ICAM cameras	ICAM camere
+PDC parking	PDC parcare
+USS park sensors	USS senzori parcare
+SAS assist sensors	SAS senzori asistenta
+FRR front radar	FRR radar fata
+SRR corner radar	SRR radar colt
+DCS driver camera	DCS camera sofer
+FZD roof	FZD plafon
+FLM headlight	FLM faruri
+HKFM tailgate	HKFM haion
+SM seat module	SM modul scaun
+TFM fuel tank	TFM rezervor
+VDP dampers	VDP amortizoare
+items	elemente
+(demo)	(demo)
+(default)	(implicit)
+record	record
+over	peste
+battery	baterie
+climate	climatizare
+blower	ventilator
+cells	celule
+heating	incalzire
+compressor	compresor
+charging	incarcare
+charge	incarcare
+using	folosind
+at	la
+cell	celula
+in	in
+by	de
+or	sau
+of	din
+Scan	Scanare
+Reading	Citire
+Fault	Eroare
+maximum	maxim
+general reject	respins general
+service not supported	serviciu nesuportat
+sub-function not supported	subfunctie nesuportata
+bad length	lungime gresita
+busy	ocupat
+conditions not correct	conditii incorecte
+out of range	in afara intervalului
+security access denied	acces de securitate refuzat
+programming failure	eroare de programare
+pending	in asteptare
+not supported in session	nesuportat in sesiune
+Reset drive totals	Reseteaza totalurile de condus
+Cells	Celule
+Drive	Condus
+electric	electric
+uses	foloseste
+peak	maxim
+ambient	exterior
+Open	Deschide
+Close	Inchide
+Reset	Reseteaza
+Scan:	Scanare:
+Battery	Baterie
+Diagnostic	Diagnoza
+missed	ratat
+gear selection	selectie treapta
+gearbox oil	ulei cutie
+temperature	temperatura
+Map	Harta
+Unavailable	Indisponibil
+down	jos
+skip	sari
+up	sus
+Language	Limba
+Up	Sus
+Down	Jos
+Skip	Sari
+Summary	Rezumat
+May	Mai
+Transmission oil	Ulei transmisie
+Select	Selecteaza
+Press	Apasa
+reset	resetare
+Source	Sursa
+remaining	ramas
+fault|faults	eroare|erori|de erori
+charge|charges	incarcare|incarcari|de incarcari
+items|items	element|elemente|de elemente
+cells|cells	celula|celule|de celule
+Diesel	Diesel
+Petrol	Benzina
+Map zoom	Zoom harta
+Turn card	Card viraj
+Live car data	Date live masina
+actual	real
+Busy	Ocupat
+Live Data	Date live
+Gauges	Indicatoare
+Gauge	Indicator
+Layout	Aranjare
+Started	Pornit
+Time	Timp
+Distance	Distanta
+Fuel	Combustibil
+Tank	Rezervor
+Change	Schimba
+Names	Nume
+English	English
+Medium	Mediu
+running	ruleaza
+starting	porneste
+on	pornit
+off	oprit
+page	pagina
+Temperatures	Temperaturi
+Intake air	Aer admisie
+Gearbox	Cutie viteze
+Engine unit	Unitate motor
+Battery voltage	Tensiune baterie
+Controller	Controler
+Back	Inapoi
+Done	Gata
+All	Toate
+dial	cadran
+number	numar
+gauge	indicator
+read	citeste
+speed	viteza
+Age	Vechime
+Gear	Treapta
+Live	Live
+Maximum	Maxim
+Mean	Medie
+Pack	Pachet
+Record	Record
+saved	salvat
+Status	Stare
+Custom	Personalizat
+about	despre
+Shown	Afisat
+Hidden	Ascuns
+Default	Implicit
+Extended	Extins
+Programming	Programare
+State of charge	Nivel incarcare
+Voltage	Tensiune
+low	scazut
+12V Battery	Baterie 12V
+not available	indisponibil
+older	mai vechi
+Apps	Aplicatii
+Passenger	Pasager
+Previous	Anterior
+Plug-in hybrid	Hibrid plug-in
+Standby	Asteptare
+Error	Eroare
+Confirm	Confirma
+holding	mentine
+Sport	Sport
+Comfort	Confort
+Adaptive	Adaptiv
+Night amber	Chihlimbar de noapte
+Ice white	Alb gheata
+Oil temp	Temp. ulei
+Gearbox temp	Temp. cutie
+Hybrid	Hibrid
+Electric	Electric
+mpg (UK)	mpg (UK)
+mpg (US)	mpg (SUA)
+Colour	Culoare
+Dim	Atenuat
+Size	Marime
+Screen	Ecran
+Minimal	Minimal
+Pill	Capsula
+Stop	Stop
+Exact	Exact
+Steady	Constant
+Shake	Vibratie
+Car	Masina
+corner	colt
+Reset all	Reseteaza tot
+profile	profil
+Red	Rosu
+Amber	Chihlimbar
+Green	Verde
+Blue	Albastru
+White	Alb
+Lower	Mai jos
+Empty	Gol
+Solid	Plin
+Directions	Indicatii
+Refresh	Reimprospateaza
+Left	Stanga
+Right	Dreapta
+down to	pana la
+Bank 2	Bancul 2
+Cockpit+	Cockpit+
+Cockpit+ Status	Stare Cockpit+
+General	General
+Cluster	Bord
+Live Telemetry & Diagnostics	Telemetrie live si diagnoza
+Preview smart alerts...	Previzualizare alerte inteligente...
+Smart Alert Previews	Previzualizare alerte inteligente
+Active Alert Preview	Alerta previzualizata activa
+TPMS Low Pressure (Amber)	TPMS presiune scazuta (galben)
+TPMS Critical Flat (Red)	TPMS pana critica (rosu)
+TPMS Hot Tire (Amber)	TPMS anvelopa fierbinte (galben)
+Gearbox Hot (Amber)	Cutie de viteze fierbinte (galben)
+Gearbox Critical (Red)	Cutie de viteze critic (rosu)
+12V Battery Low % (Amber)	Baterie 12V % scazut (galben)
+12V Battery Critical V (Red)	Baterie 12V tensiune critica (rosu)
+Clear Active Preview	Sterge previzualizarea activa
+Cluster Nav & Speed Layout	Navigatie si viteza pe bord
+Read UDS Sensors Now	Citeste acum senzorii UDS
+Record 30s Brake & HUD Nav Probe	Inregistreaza 30s test frana si navigatie HUD
+Record 30s Brake Probe	Inregistreaza 30s test frana
+Tap any alert to re-trigger	Atinge orice alerta pentru a o reporni
+Cluster & HUD Renderer	Randare bord si HUD
+HUD Navigation & Mini-Map Detector	Navigatie HUD si detector mini-harta
+HUD Lead-Car Headway (GapVehicleAhead)	HUD distanta fata de masina din fata (GapVehicleAhead)
+Right Widget (Media & BC Button)	Widget dreapta (media si buton BC)
+Plug-In Charging & Finish Prognosis	Incarcare plug-in si estimare finalizare
+Brake ECU (DSC 0x29 Hydraulic & Regen)	ECU frana (DSC 0x29 hidraulic si regenerare)
+Powertrain & Instant Efficiency	Propulsie si eficienta instantanee
+HV Battery (Charge / Power / Temp)	Baterie HV (incarcare / putere / temp.)
+Engine & Gearbox Temperatures	Temperaturi motor si cutie de viteze
+Gearbox & Friction Brake	Cutie de viteze si frana de frictiune
+Read-Only UDS & Aux Telemetry	UDS doar citire si telemetrie auxiliara
+Enable Cockpit+	Activeaza Cockpit+
+Display target	Unde se afiseaza
+Cluster + HUD	Bord + HUD
+Cluster only	Doar bord
+HUD only	Doar HUD
+Right widget: Media playback	Widget dreapta: redare media
+Right widget: Trip & powertrain	Widget dreapta: traseu si propulsie
+Right widget: Tire pressure & alerts	Widget dreapta: presiune anvelope si alerte
+Right widget: Charging finish time (auto)	Widget dreapta: ora finalizare incarcare (auto)
+HUD during navigation	HUD in timpul navigatiei
+Draw HUD nav + yield for intersection mini-map	Navigatie HUD + cedeaza la mini-harta intersectiei
+Always draw HUD nav + metrics (never yield)	Mereu navigatie HUD + valori (nu cedeaza)
+Draw HUD nav + yield during lane / mini-map	Navigatie HUD + cedeaza la benzi / mini-harta
+Hide HUD metrics during entire active route	Ascunde valorile HUD pe tot traseul activ
+Lead-car headway (HUD)	Distanta fata de masina din fata (HUD)
+Time + distance + closing speed	Timp + distanta + viteza de apropiere
+Time + distance only	Doar timp + distanta
+HUD Line 1 (top)	HUD linia 1 (sus)
+Efficiency + Gear	Eficienta + treapta
+Efficiency (mi/kWh or MPG)	Eficienta (mi/kWh sau MPG)
+Power / Boost + Gear	Putere / turbo + treapta
+Current gear (D1-D8)	Treapta curenta (D1-D8)
+HV Battery %	Baterie HV %
+12V Battery %	Baterie 12V %
+Lead-car headway	Distanta fata de masina din fata
+Oil + Coolant temp	Temp. ulei + lichid racire
+HUD Line 2 (middle)	HUD linia 2 (mijloc)
+Power / RPM & Boost	Putere / turatie si turbo
+HV Battery % + Oil temp	Baterie HV % + temp. ulei
+HUD Line 3 (bottom)	HUD linia 3 (jos)
+Friction brake bar	Bara frana de frictiune
+Cabin temperature (left of ambient)	Temperatura habitaclu (stanga temp. exterioare)
+HV battery % on gauge (PHEV)	Baterie HV % pe indicator (PHEV)
+Bottom-right indicator	Indicator dreapta-jos
+Auto (12V % / 12V V / IAT)	Auto (12V % / 12V V / IAT)
+12V battery %	Baterie 12V %
+HV battery temp	Temp. baterie HV
+Gearbox oil temp	Temp. ulei cutie
+12V battery voltage	Tensiune baterie 12V
+Intake air temp	Temp. aer admisie
+HV battery % (bottom corner)	Baterie HV % (colt jos)
+Bottom-left temperatures	Temperaturi stanga-jos
+Oil + Coolant	Ulei + lichid racire
+Oil + Gearbox oil	Ulei + ulei cutie
+Below speed Line 1 (top)	Sub viteza linia 1 (sus)
+Efficiency / Charging kW	Eficienta / kW incarcare
+Below speed Line 2 (bottom)	Sub viteza linia 2 (jos)
+Current gear (1-8 in D)	Treapta curenta (1-8 in D)
+Next to D (bottom bar)	Langa D (bara de jos)
+Below speed	Sub viteza
+Friction brake indicator	Indicator frana de frictiune
+Segments + bar / g	Segmente + bar / g
+Segments only	Doar segmente
+Engine battery-charge bar (PHEV)	Bara incarcare baterie de la motor (PHEV)
+Smart anomaly alerts (TPMS / 12V / Gearbox)	Alerte inteligente (TPMS / 12V / cutie viteze)
+Units system	Sistem de unitati
+Auto (follow car)	Auto (ca masina)
+US (mph, MPG, mi/kWh, degF, psi)	SUA (mph, MPG, mi/kWh, degF, psi)
+Metric (km/h, L/100km, kWh/100km, degC, bar)	Metric (km/h, L/100km, kWh/100km, degC, bar)
+UK (mph, MPG UK, mi/kWh, degC, psi)	UK (mph, MPG UK, mi/kWh, degC, psi)
+Electric efficiency unit	Unitate eficienta electrica
+Fuel efficiency unit	Unitate consum combustibil
+Boost & pressure unit	Unitate turbo si presiune
+Vehicle type	Tip vehicul
+Plug-in Hybrid (530e / 330e / 45e)	Hibrid plug-in (530e / 330e / 45e)
+Petrol / Diesel (ICE)	Benzina / Diesel (ICE)
+Warm oil threshold	Prag ulei cald
+HUD horizontal offset	Decalaj orizontal HUD
+HUD vertical offset	Decalaj vertical HUD
+Cluster readout X offset	Decalaj X valori bord
+Cluster readout Y offset	Decalaj Y valori bord
+Full-screen CarPlay map host	Harta CarPlay pe tot ecranul
+FullView Map (alpha cutout, default)	Harta FullView (decupaj transparent, implicit)
+Center Small Map (OEM 0x100 + widgets & BC)	Harta mica centrala (OEM 0x100 + widgeturi si BC)
+Pure Stock Map (0x100 native dials & stock BC)	Harta originala (0x100 cadrane si BC originale)
+Bezel fade width	Latime estompare margine
+Standard 52 px (default)	Standard 52 px (implicit)
+Compact 36 px (wider map)	Compact 36 px (harta mai lata)
+Soft 84 px (wider fade)	Moale 84 px (estompare mai lata)
+Custom (use pixel setting below)	Personalizat (setarea in pixeli de mai jos)
+Custom map fade width	Latime estompare harta personalizata
+Top-center iOS turn card (5AU pocket)	Card viraj iOS sus-centru (zona 5AU)
+Turn card trigger distance	Distanta afisare card viraj
+Turn card background	Fundal card viraj
+200 m before turn	200 m inainte de viraj
+350 m before turn (default)	350 m inainte de viraj (implicit)
+500 m before turn	500 m inainte de viraj
+800 m before turn	800 m inainte de viraj
+Always show while routing	Mereu cand e traseu activ
+Bottom arrival ETA capsule	Capsula ora sosire jos
+ETA capsule background	Fundal capsula ora sosire
+Auto (FullView map only)	Auto (doar cu harta FullView)
+Always show	Arata mereu
+Speed overlay background	Fundal afisaj viteza
+Translucent glass	Sticla translucida
+Frameless (no background)	Fara rama (fara fundal)
+Gear digit X offset	Decalaj X cifra treapta
+Gear digit Y offset	Decalaj Y cifra treapta
+Turn card X offset	Decalaj X card viraj
+Turn card Y offset	Decalaj Y card viraj
+ETA capsule X offset	Decalaj X capsula sosire
+ETA capsule Y offset	Decalaj Y capsula sosire
+Speed overlay X offset	Decalaj X afisaj viteza
+Speed overlay Y offset	Decalaj Y afisaj viteza
+Auto (when off car)	Auto (cand nu e in masina)
+Demo PHEV (530e)	Demo PHEV (530e)
+Demo PHEV Charging	Demo PHEV la incarcare
+Demo ICE (B48 / B58)	Demo ICE (B48 / B58)
+No Media Playing	Nu ruleaza media
+Press BC for Trip Info	Apasa BC pentru info traseu
+Updates once rolling	Se actualizeaza in mers
+Press BC to dismiss	Apasa BC pentru inchidere
+Tire Pressure Low	Presiune anvelopa scazuta
+Tire Pressure Critical	Presiune anvelopa critica
+Tire Temp High	Temp. anvelopa ridicata
+Tire Temp Critical	Temp. anvelopa critica
+Gearbox Hot	Cutie de viteze fierbinte
+Gearbox Critical	Cutie de viteze critic
+12V Battery Low	Baterie 12V scazuta
+12V Battery Critical	Baterie 12V critica
+Front Left	Fata stanga
+Front Right	Fata dreapta
+Rear Left	Spate stanga
+Rear Right	Spate dreapta
+Target	Tinta
+Limit	Limita
+12V Aux State of Charge	Nivel incarcare 12V aux
+12V Aux Voltage	Tensiune 12V aux
+Plugged in	Conectat
+then	apoi
+Destination	Destinatie
+Continue straight	Continua inainte
+Ahead	Inainte
+Inflate tire when safe	Umfla anvelopa cand e sigur
+Stop safely & inspect tire	Opreste in siguranta si verifica anvelopa
+Reduce speed & let tire cool	Redu viteza si lasa anvelopa sa se raceasca
+Reduce load & allow cooling	Redu sarcina si lasa sa se raceasca
+Pull over safely & cool down	Opreste in siguranta si lasa sa se raceasca
+Check charging system / battery	Verifica sistemul de incarcare / bateria
+Drive or charge to replenish 12V	Condu sau incarca pentru a reface 12V
+Metrics Active	Valori active
+Metrics Paused	Valori in pauza
+Waiting for cluster-render	Se asteapta cluster-render
+No Alert Preview Active	Nicio alerta previzualizata
+Tap any alert below to auto-switch Right Widget & HUD for 30s	Atinge o alerta de mai jos ca sa comuti widgetul dreapta si HUD pentru 30s
+Enabled	Activat
+Paused	In pauza
+Map 0x100	Harta 0x100
+Map 0x100 (BC OK)	Harta 0x100 (BC OK)
+Charging (auto)	Incarcare (auto)
+HUD yielded	HUD cedat
+HUD over Waze	HUD peste Waze
+HUD + Nav	HUD + navigatie
+Widgets	Widgeturi
+Media	Media
+Trip	Traseu
+Tires	Anvelope
+Charging	Incarcare
+Turn	Viraj
+Spd	Vit
+Cabin	Habitaclu
+Stage	Etapa
+Nav	Navigatie
+Headway	Distanta
+Demo	Demo
+Connected	Conectat
+Handshake	Conectare
+Disconnected	Deconectat
+No active route	Niciun traseu activ
+No active media	Nicio sursa media activa
+Plug-In Charging	Incarcare plug-in
+Brake ECU	ECU frana
+Powertrain	Propulsie
+Engine, Gearbox & Cabin Temperatures	Temperaturi motor, cutie si habitaclu
+Right Widget	Widget dreapta
+HUD Lead-Car Headway	HUD distanta fata de masina din fata
+Inactive	Inactiv
+Unplugged	Deconectat
+Nominal	Normal
+Reading UDS...	Se citeste UDS...
+Recording Probe (30s)...	Se inregistreaza testul (30s)...
+Action Needed: Stale cluster-render.local.conf	Actiune necesara: cluster-render.local.conf invechit
+Action Needed: Revert cluster-render.local.conf	Actiune necesara: refa cluster-render.local.conf
+panel_scene_id 0x010004f0 conflicts with map; reinstall cockpit-fullview or set 0x010004f8	panel_scene_id 0x010004f0 intra in conflict cu harta; reinstaleaza cockpit-fullview sau seteaza 0x010004f8
+Slot 0x202 hides Power Gauge; reinstall cockpit-fullview to restore 0x203	Slotul 0x202 ascunde indicatorul de putere; reinstaleaza cockpit-fullview pentru a reveni la 0x203
+Fine-tune units & oil threshold...	Reglaj unitati si prag ulei...
+Units & Thresholds	Unitati si praguri
+FullView map, nav cards & speed...	Harta FullView, carduri navigatie si viteza...
+Adjust widget positions (free X/Y)...	Ajusteaza pozitia widgeturilor (X/Y liber)...
+Adjust HUD position (free X/Y)...	Ajusteaza pozitia HUD (X/Y liber)...
+Widget Position Studio	Pozitionare widgeturi
+Widget to adjust	Widget de ajustat
+Top-center iOS turn card	Card viraj iOS sus-centru
+Center iOS turn card	Card viraj iOS centru
+Bottom ETA capsule	Capsula ora sosire jos
+Digital speed overlay	Afisaj digital viteza
+Cluster outer readouts	Valori exterioare bord
+HUD telemetry & nav	Telemetrie si navigatie HUD
+Move step size	Pas de mutare
+Fine 2 px	Fin 2 px
+Standard 10 px (default)	Standard 10 px (implicit)
+Fast 30 px	Rapid 30 px
+Selected Widget Position	Pozitia widgetului selectat
+Move Left (-X)	Muta stanga (-X)
+Move Right (+X)	Muta dreapta (+X)
+Move Up (-Y)	Muta sus (-Y)
+Move Down (+Y)	Muta jos (+Y)
+Reset Selected Widget (0, 0)	Reseteaza widgetul selectat (0, 0)
+Reset All Widget Positions	Reseteaza pozitiile tuturor widgeturilor
+Step	Pas
+Display language	Limba afisata
+Follow car language (Auto)	Limba masinii (auto)
+Simplified Chinese	Chineza simplificata
+Traditional Chinese	Chineza traditionala
+Romanian	Romana
+Auto (detect BEV / PHEV / ICE)	Auto (detecteaza BEV / PHEV / ICE)
+Pure Electric (i4 / iX / iX3 / BEV)	Electric (i4 / iX / iX3 / BEV)
+Below-speed readout background	Fundal valori sub viteza
+Light translucent glass	Sticla translucida deschisa
+Frosted smoke glass	Sticla fumurie mata
+Deep translucent glass	Sticla translucida inchisa
+Thin outline border only	Doar contur subtire
+Turn card alignment	Aliniere card viraj
+Auto fit plate & center (default)	Potrivire automata si centrare (implicit)
+Center text inside plate	Text centrat in card
+Left align (classic)	Aliniere stanga (clasic)
+Turn card size	Marime card viraj
+Turn card text X offset	Decalaj X text card viraj
+ETA capsule size	Marime capsula sosire
+Speed font style	Font viteza
+Classic BMW OEM	BMW original clasic
+Speed overlay size	Marime afisaj viteza
+Compact (85%)	Compact (85%)
+Standard (100%)	Standard (100%)
+Large (115%)	Mare (115%)
+Extra Large (130%)	Foarte mare (130%)
+Turn card text offset	Decalaj text card viraj
+FullView	FullView
+Center Map	Harta centrala
+Native Map	Harta originala
+Speed display offset	Corectie afisaj viteza
+True speed (+0, default)	Viteza reala (+0, implicit)
+Match BMW OEM (+2.5% +1.5 km/h)	Ca la BMW original (+2.5% +1.5 km/h)
++1 unit	+1 unitate
++2 units	+2 unitati
++3 units	+3 unitati
++4 units	+4 unitati
++5 units	+5 unitati
++6 units	+6 unitati
+-1 unit	-1 unitate
+-2 units	-2 unitati
+Media card ambient album backdrop	Fundal ambiental cu coperta albumului pe cardul media
+Sport (YouSheBiaoTiHei)	Sport (YouSheBiaoTiHei)
+Gear display	Afisaj treapta
+Small/native map zoom	Zoom harta mica / originala
+1.0x (Wide, full view)	1.0x (larg, vedere completa)
+1.4x (default)	1.4x (implicit)
+1.5x (Closest, 1:1 crop)	1.5x (cel mai aproape, decupaj 1:1)
+GitHub Repository	Depozit GitHub
+Dismissed via BC:	Inchis cu BC:
+Showing:	Se afiseaza:
+temp	temp.
+cluster-render	cluster-render
+white digit shown next to D	cifra alba afisata langa D
+Demo mode (connect to car for live DSC 0x29 hydraulic pressure & 30s probe)	Mod demo (conecteaza la masina pentru presiunea hidraulica DSC 0x29 live si testul de 30s)
+Secondary	Secundar
+Efficiency	Eficienta
+Alerts	Alerte
+Brake	Frana
+EV Range	Autonomie EV
+Temp	Temp
+Plug	Priza
+Mode	Mod
