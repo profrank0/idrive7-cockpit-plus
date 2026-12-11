@@ -13,7 +13,8 @@ This repository is a fork of [Hyperionism/idrive7-cockpit-plus](https://github.c
 - the **cluster map kept during phone calls** (the original hides it for the call);
 - the phone call state shown on the diagnostics page (`call=…`).
 
-Everything needed to install it is in [`mgu-catalog/`](mgu-catalog/README.md).
+Everything needed to install it is in this repository: add `profrank0/idrive7-cockpit-plus` as a source in MGU Store
+(the tools are prebuilt in [`prebuilt/`](prebuilt)), or use the ready catalog in [`mgu-catalog/`](mgu-catalog/README.md).
 
 ---
 
@@ -32,7 +33,17 @@ Everything needed to install it is in [`mgu-catalog/`](mgu-catalog/README.md).
 ### Install
 
 1. Connect the head unit to Wi-Fi or a phone hotspot and open **MGU Store → Settings → Sources**.
-2. Add this catalog URL as a source (HTTPS):
+2. Add this repository as a source:
+
+   ```text
+   profrank0/idrive7-cockpit-plus
+   ```
+
+   on its default branch (`main`). The Store reads `mgu-repo.json`: the tools and Maps on cluster come prebuilt from
+   [`prebuilt/`](prebuilt), and the car builds Cockpit+ from this source (it needs the Store's Python, installed with
+   the updater).
+
+   Or add the catalog URL (HTTPS), where nothing is built on the car:
 
    ```text
    https://raw.githubusercontent.com/profrank0/idrive7-cockpit-plus/main/mgu-catalog/catalog.json
@@ -111,7 +122,16 @@ Ce aduce această versiune față de Cockpit+ 0.9.26 (Hyperionism):
 ### Instalare
 
 1. Conectează mașina la internet (Wi-Fi sau hotspot de pe telefon) și deschide **MGU Store → Settings → Sources**.
-2. Adaugă ca sursă adresa catalogului (HTTPS):
+2. Adaugă ca sursă acest repo:
+
+   ```text
+   profrank0/idrive7-cockpit-plus
+   ```
+
+   pe branch-ul implicit (`main`). Tool-urile și Maps on cluster vin gata compilate din [`prebuilt/`](prebuilt), iar
+   mașina construiește Cockpit+ din sursă (are nevoie de Python-ul din MGU Store, instalat cu updater-ul).
+
+   Sau adaugă adresa catalogului (HTTPS), unde mașina nu construiește nimic:
 
    ```text
    https://raw.githubusercontent.com/profrank0/idrive7-cockpit-plus/main/mgu-catalog/catalog.json
