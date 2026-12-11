@@ -5,10 +5,42 @@ const path = require('path');
 const defaultLocale = require('./locale.json');
 let dict = defaultLocale.strings || {};
 const defaultLanguage = defaultLocale.language || 'en';
+let systemLanguage = null;
 let language = defaultLanguage;
 let localizedValues = new Set(Object.values(dict));
 const cache = new Map();
 function getLanguage() { return language; }
+function getSystemLanguage() { return systemLanguage; }
+
+function normalizeLanguage(raw) {
+    if (raw === undefined || raw === null) return null;
+    if (typeof raw === 'object') {
+        const inner = raw.language || raw.code || raw.locale || raw.name || raw.value;
+        return inner !== undefined ? normalizeLanguage(inner) : null;
+    }
+    const s = String(raw).trim();
+    if (!s || /^auto$/i.test(s) || /^c(\.|$)/i.test(s) || /^posix$/i.test(s)) return null;
+    const low = s.toLowerCase().replace(/\..*$/, '').replace(/@.*$/, '');
+    if (/^zh[-_]?tw\b|^zh[-_]?hk\b|^zh[-_]?mo\b|^zh[-_]?hant\b|chinese[_ -]?traditional|traditional[_ -]?chinese/.test(low)) {
+        return 'zh-TW';
+    }
+    if (/^zh[-_]?cn\b|^zh[-_]?sg\b|^zh[-_]?hans\b|^zh$|chinese[_ -]?simplified|simplified[_ -]?chinese/.test(low)) {
+        return 'zh-CN';
+    }
+    if (/^ro(?:[-_]ro|[-_]md)?$|romanian|romana/.test(low)) {
+        return 'ro';
+    }
+    if (/^[a-z]{2}(?:[-_][a-z]{2})?$/.test(low) || /english|german|deutsch|french|francais|spanish|espanol|italian|italiano|japanese|korean|russian|dutch|polish|portuguese|swedish|turkish|arabic/.test(low)) {
+        return 'en';
+    }
+    return null;
+}
+
+function setSystemLanguage(raw) {
+    const norm = normalizeLanguage(raw);
+    systemLanguage = norm;
+    return systemLanguage;
+}
 // Plural forms live in the locale catalogs: "fault|faults<TAB>ошибка|ошибки|ошибок".
 // The key is the English text for 1 and for many, exactly as English shows it (both the same
 // when English does not change, e.g. "items|items"). Without a row the English form is returned
@@ -21,6 +53,11 @@ const PLURAL_RULES = {
         if (mod100 >= 11 && mod100 <= 14) return 2;
         if (mod10 === 1) return 0;
         return mod10 >= 2 && mod10 <= 4 ? 1 : 2;
+    },
+    ro: (n) => { // one | few | other ("de")
+        const a = Math.abs(n), mod100 = a % 100;
+        if (a === 1) return 0;
+        return (a === 0 || (mod100 >= 1 && mod100 <= 19)) ? 1 : 2;
     },
     'zh-CN': () => 0,
     'zh-TW': () => 0,
@@ -51,7 +88,7 @@ function rebuildLookup(nextLang, nextDict) {
 rebuildLookup(defaultLanguage, defaultLocale.strings || {});
 
 function setLanguage(lang) {
-    const target = (!lang || lang === 'auto') ? defaultLanguage : String(lang);
+    const target = (!lang || lang === 'auto') ? (systemLanguage || defaultLanguage) : String(lang);
     if (target === 'en') {
         rebuildLookup('en', {});
         return 'en';
@@ -99,4 +136,4 @@ function t(value) {
     cache.set(s, out);
     return out;
 }
-module.exports = { t, plural, PLURAL_RULES, dict, getLanguage, setLanguage };
+module.exports = { t, plural, PLURAL_RULES, dict, getLanguage, setLanguage, normalizeLanguage, setSystemLanguage, getSystemLanguage };

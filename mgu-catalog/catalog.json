@@ -141,14 +141,6 @@
         "vi": {
           "title": "Trình hiển thị bảng đồng hồ",
           "description": "Vẽ các lớp của mọi ứng dụng trên bảng đồng hồ và HUD, dùng chung các vị trí hiển thị và một hạn mức tải lên"
-        },
-        "zh-CN": {
-          "title": "仪表盘渲染器",
-          "description": "在仪表盘和 HUD 上绘制所有应用的图层，共享显示槽位和同一上传额度"
-        },
-        "zh-TW": {
-          "title": "儀表板繪製器",
-          "description": "在儀表板與 HUD 上繪製所有應用程式的圖層，共用顯示欄位與同一份上傳額度"
         }
       }
     },
@@ -157,16 +149,7 @@
       "kind": "tool",
       "title": "Cockpit+ FullView Companion",
       "description": "Configures waze-on-cluster for pure 1632x720 FullView CarPlay/AMAP/Baidu map projection alongside Cockpit+ by disabling overlapping C++ speed/guidance/trip pods cleanly and reversibly",
-      "texts": {
-        "zh-CN": {
-          "title": "Cockpit+ 全屏地图伴侣工具",
-          "description": "为 Cockpit+ 自动配置全屏 1632x720 仪表地图托管环境，自动修复旧版 cluster-render.local.conf 冲突并可逆关闭重叠的 C++ 浮窗"
-        },
-        "zh-TW": {
-          "title": "Cockpit+ 全螢幕地圖伴侶工具",
-          "description": "為 Cockpit+ 自動設定全螢幕 1632x720 儀錶地圖託管環境，自動修復舊版 cluster-render.local.conf 衝突並可逆關閉重疊的 C++ 浮窗"
-        }
-      },
+      "texts": {},
       "author": "Hyperionism",
       "version": "1.1.0",
       "artifact": {
@@ -321,14 +304,6 @@
         "vi": {
           "title": "Trình kết xuất",
           "description": "Vẽ màn hình của ứng dụng bằng GPU, đè lên HMI hoặc bên trong trang của ứng dụng"
-        },
-        "zh-CN": {
-          "title": "渲染器",
-          "description": "在 GPU 上绘制应用画面，叠加在 HMI 之上或显示在应用页面内"
-        },
-        "zh-TW": {
-          "title": "渲染器",
-          "description": "在 GPU 上繪製應用程式畫面，疊加於 HMI 之上或顯示在應用程式頁面內"
         }
       }
     },
@@ -472,14 +447,6 @@
         "vi": {
           "title": "Bản đồ trên bảng đồng hồ",
           "description": "Chạy bản đồ trên bảng đồng hồ ở chế độ nền. Được cài cùng ứng dụng Bản đồ trên bảng đồng hồ, nơi bạn điều khiển nó."
-        },
-        "zh-CN": {
-          "title": "地图仪表盘显示",
-          "description": "在后台运行仪表盘地图。随“地图仪表盘显示”应用一起安装，在应用中进行控制。"
-        },
-        "zh-TW": {
-          "title": "地圖儀表板顯示",
-          "description": "在背景執行儀表板地圖。隨「地圖儀表板顯示」App 一起安裝，並在 App 中控制。"
         }
       }
     },
@@ -489,14 +456,6 @@
       "title": "Cockpit+ (EN/RO)",
       "description": "Cockpit+ 0.9.26 (Hyperionism) + English implicit, limba romana si harta pastrata pe bord in timpul apelurilor.",
       "texts": {
-        "zh-CN": {
-          "title": "Cockpit+ (EN/RO)",
-          "description": "BMW iDrive 7 全开源仪表全屏导航与驾驶舱套件：原生托管 1632x720 CarPlay/高德/百度全屏地图，内置 5AU 顶部车道引导、居中转向卡、底部 ETA 胶囊、运动数字车速、右侧媒体/行程/胎压卡片与 HUD 导航（简/繁体中文与英文界面）"
-        },
-        "zh-TW": {
-          "title": "Cockpit+ (EN/RO)",
-          "description": "BMW iDrive 7 全開源儀錶全螢幕導航與駕駛艙套件：原生託管 1632x720 CarPlay/高德/百度全螢幕地圖，內建 5AU 頂部車道引導、居中轉向卡、底部 ETA 膠囊、運動數字車速、右側媒體/行程/胎壓卡片與 HUD 導航（簡/繁體中文與英文介面）"
-        },
         "ro": {
           "title": "Cockpit+ (EN/RO)",
           "description": "Telemetrie live, harta CarPlay pe tot bordul (FullView), widgeturi si HUD. Meniu in engleza si romana."
@@ -505,8 +464,8 @@
       "version": "0.9.27",
       "artifact": {
         "name": "id7_cockpit_plus@0.9.27.tgz",
-        "size": 5139824,
-        "sha256": "6460f3992fad4937bb2fc72f92fc3874da8933807f7fc09678e0f45d24cc6232",
+        "size": 5174888,
+        "sha256": "f554b6129463266e84cb510803046aacd54a489394fff4c28945376e08f2edd4",
         "url": "id7_cockpit_plus@0.9.27.tgz"
       },
       "uninstallable": true,
@@ -661,14 +620,6 @@
         "vi": {
           "title": "Bản đồ trên bảng đồng hồ",
           "description": "Hiển thị bản đồ CarPlay hoặc Android Auto trên bảng đồng hồ, và trên HUD nếu bạn chọn. Trên xe được hỗ trợ, tự bật sau khi cài đặt và khởi động lại hệ thống."
-        },
-        "zh-CN": {
-          "title": "地图仪表盘显示",
-          "description": "在仪表盘上显示 CarPlay 或 Android Auto 地图，也可选择显示在 HUD 上。在支持的车辆上，安装并重启主机后自动开启。"
-        },
-        "zh-TW": {
-          "title": "地圖儀表板顯示",
-          "description": "在儀表板上顯示 CarPlay 或 Android Auto 地圖，也可選擇顯示在 HUD 上。在支援的車輛上，安裝並重新啟動主機後自動開啟。"
         }
       },
       "icon": "robertn_waze_cluster.png",
