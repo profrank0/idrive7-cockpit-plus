@@ -6,12 +6,18 @@
 [English](#english) | [Română](#romana)
 
 This repository is a fork of [Hyperionism/idrive7-cockpit-plus](https://github.com/Hyperionism/idrive7-cockpit-plus)
-(Cockpit+ 0.9.26) with:
+(Cockpit+ 0.9.29) with:
 
 - **English by default**, and a **Romanian** translation (no diacritics, so it shows on the cluster's fonts too);
 - the language menu: **English**, **Romana**, Simplified Chinese, Traditional Chinese (no "Auto");
 - the **cluster map kept during phone calls** (the original hides it for the call);
 - the phone call state shown on the diagnostics page (`call=…`).
+
+New in Hyperionism's 0.9.29 (included here): *Efficiency* right-side card with a curved consumption graph,
+*Vehicle Health* card (tires and temperatures), media bar for petrol/diesel cars, red warning thresholds you set for
+oil, coolant and gearbox temperature, the album line on the media card, a guard that stops reading from the car when
+it is parked (so the body module can sleep and the battery is not drained), better language detection, media and
+Android Auto fixes, and the new `cluster-render` 2.9.11, `waze-on-cluster` 2.9.8 and Maps on cluster 0.7.1.
 
 Everything needed to install it is in this repository: add `profrank0/idrive7-cockpit-plus` as a source in MGU Store
 (the tools are prebuilt in [`prebuilt/`](prebuilt)), or use the ready catalog in [`mgu-catalog/`](mgu-catalog/README.md).
@@ -48,8 +54,8 @@ installed with the updater). Then, in the car's settings: **Instrument cluster �
 MGU Store's default source (robertnisipeanu), Hyperionism and TheoneLT83 all publish **Cluster renderer**
 (`cluster-render`), **Maps on cluster** the tool (`waze-on-cluster`) and **Maps on cluster** the app
 (`robertn_waze_cluster`) under the **same ids**. A car can have only one of each, and the Store updates each only from
-the source that installed it. Cockpit+ needs this repository's versions (`cluster-render` 2.9.9,
-`waze-on-cluster` 2.9.7), so:
+the source that installed it. Cockpit+ needs this repository's versions (`cluster-render` 2.9.11,
+`waze-on-cluster` 2.9.8), so:
 
 1. **MGU Store → Installed** → remove, in this order:
    1. **Cockpit+** (if installed from another source)
@@ -84,14 +90,13 @@ other app from it. To go back, remove the same components and install them from 
 
 | Component | Kind | Version | Purpose |
 | :--- | :--- | :--- | :--- |
-| **`id7_cockpit_plus`** | App | `0.9.27` | **Cockpit+ (EN/RO)**: FullView map, Center Small Map and Pure Stock modes, speedometer, right-side BC cards, turn card and ETA, HUD, Position Studio |
-| **`cluster-render`** | Tool | `2.9.9` | Cluster/HUD compositor (`1632x720`, host layers, GPU text layers, feathered KOMBI4 bezel mask) |
-| **`waze-on-cluster`** | Tool | `2.9.7` | CarPlay / Android Auto map decoder for the cluster (`1632x720`, centred safe area, standby keep-alive) and HUD |
+| **`id7_cockpit_plus`** | App | `0.9.30` | **Cockpit+ (EN/RO)**: FullView map, Center Small Map and Pure Stock modes, speedometer, right-side BC cards, turn card and ETA, HUD, Position Studio |
+| **`cluster-render`** | Tool | `2.9.11` | Cluster/HUD compositor (`1632x720`, host layers, GPU text layers, feathered KOMBI4 bezel mask) |
+| **`waze-on-cluster`** | Tool | `2.9.8` | CarPlay / Android Auto map decoder for the cluster (`1632x720`, centred safe area, standby keep-alive) and HUD |
 | **`cockpit-fullview`** | Tool | `1.1.0` | Repairs conflicting `cluster-render.local.conf` overrides, reversibly |
-| **`robertn_waze_cluster`** | App *(optional)* | `0.6.17` | *Maps on cluster* iDrive app (knows the `1632x720` FullView patch) |
-| **`mgu-render`** | Tool *(optional)* | `0.6.26` | GPU renderer (from `robertnisipeanu/mgu-store`) |
+| **`robertn_waze_cluster`** | App *(optional)* | `0.7.1` | *Maps on cluster* iDrive app (knows the `1632x720` FullView patch) |
 
-Everything except `id7_cockpit_plus` is unchanged from Hyperionism's v0.9.26 release.
+Everything except `id7_cockpit_plus` is unchanged from Hyperionism's v0.9.29 release. `mgu-render` is no longer part of the suite (as upstream): the Renderer that MGU Store installs itself is the one to keep.
 
 ### Features
 
@@ -116,7 +121,7 @@ python3 vendor/cauliflowermossgrape-idrive7-apps/kit/tools/build.py --app-root .
 REQUIRE_DIST=1 node test/run_tests.js
 ```
 
-The build writes `dist/id7_cockpit_plus@0.9.27.tgz`. Its content is the package in `mgu-catalog/`.
+The build writes `dist/id7_cockpit_plus@0.9.30.tgz`. Its content is the package in `mgu-catalog/`.
 The Romanian dictionary is `vendor/cauliflowermossgrape-idrive7-apps/kit/runtime/locales/ro.tsv` / `ro.json`
 (`English<TAB>Romanian`).
 
@@ -129,12 +134,19 @@ The Romanian dictionary is `vendor/cauliflowermossgrape-idrive7-apps/kit/runtime
 **Cockpit+** afișează harta CarPlay / Android Auto pe tot bordul (FullView) la BMW cu iDrive 7 (MGU, bord KOMBI4 +
 HUD), cu vitezometru, carduri în dreapta, card de viraj și ora sosirii, alerte și HUD. Se instalează din **MGU Store**.
 
-Ce aduce această versiune față de Cockpit+ 0.9.26 (Hyperionism):
+Ce aduce această versiune față de Cockpit+ 0.9.29 (Hyperionism):
 
 - **engleza implicită** și **traducerea în română** (fără diacritice, ca să se vadă și pe bord);
 - meniul de limbă: **English**, **Romana**, chineză simplificată, chineză tradițională;
 - **harta rămâne pe bord în timpul apelurilor**;
 - starea apelului pe pagina de diagnoză (`call=…`).
+
+Nou în 0.9.29 de la Hyperionism (inclus aici): cardul *Eficiență* cu grafic curbat al consumului, cardul *Starea
+mașinii* (anvelope și temperaturi), bară media la motoarele pe benzină/diesel, praguri de avertizare roșie alese de
+tine pentru ulei, lichid de răcire și cutia de viteze, rândul cu albumul pe cardul media, o protecție care oprește
+citirile din mașină când e parcată (ca modulul de caroserie să intre în somn și să nu descarce bateria), detectarea
+limbii mai bună, reparații media și Android Auto, plus `cluster-render` 2.9.11, `waze-on-cluster` 2.9.8 și Maps on
+cluster 0.7.1.
 
 > [!IMPORTANT]
 > Nu dezinstala niciodată `mgu-store` sau `mgu-deploy`.
@@ -157,7 +169,7 @@ Sursa implicită a MGU Store (robertnisipeanu), Hyperionism și TheoneLT83 publi
 (`cluster-render`), **Maps on cluster** tool-ul (`waze-on-cluster`) și **Maps on cluster** aplicația
 (`robertn_waze_cluster`) **cu aceleași nume interne**. Pe mașină poate exista doar câte una din fiecare, iar Store-ul o
 actualizează doar din sursa de unde a instalat-o. Cockpit+ are nevoie de versiunile din acest repo (`cluster-render`
-2.9.9, `waze-on-cluster` 2.9.7), deci:
+2.9.11, `waze-on-cluster` 2.9.8), deci:
 
 1. **MGU Store → Installed** → șterge, în ordinea asta:
    1. **Cockpit+** (dacă e instalat din altă sursă)
@@ -203,8 +215,6 @@ aceleași componente și le instalezi din cealaltă sursă.
 - Cockpit+ by [Hyperionism](https://github.com/Hyperionism/idrive7-cockpit-plus); built upon
   [`chyiz/idrive7-cluster-plus`](https://github.com/chyiz/idrive7-cluster-plus),
   [`cauliflowermossgrape/idrive7-apps`](https://github.com/cauliflowermossgrape/idrive7-apps),
-  [`robertnisipeanu/idrive-apps`](https://github.com/robertnisipeanu/idrive-apps) and
-  [`robertnisipeanu/mgu-store`](https://github.com/robertnisipeanu/mgu-store).
+  [`robertnisipeanu/idrive-apps`](https://github.com/robertnisipeanu/idrive-apps).
 - `id7_cockpit_plus`, `waze-on-cluster`, `robertn_waze_cluster`: **GPL-3.0-only / GPL-3.0-or-later**
 - `cluster-render` client/protocol/kit: **MPL-2.0**; service: **GPL-3.0-or-later**
-- `mgu-render`: **GPL-3.0 / MIT**

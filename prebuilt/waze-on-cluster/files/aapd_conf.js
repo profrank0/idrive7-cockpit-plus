@@ -20,9 +20,9 @@
  * map slot's 2.27:1 (as proven on a car), at the owner's density
  * (DENSITIES; a lower one shows more map with smaller text). The decoder
  * crops the picture to that UI and scales it 0.85x into the 1088x480 slot
- * (srcCrop). The safe area is the CarPlay patch's for the slot (504x368 at
- * 286,72) at that scale, 592x432 at 336,84, so the phone keeps its turn
- * card where the gauges leave the slot clear. With the turn card hidden the
+ * (srcCrop). The safe area is 592x432 at 336,84: the part of the slot the
+ * gauges leave clear (504x368 at 286,72) at that scale, so the phone keeps
+ * its turn card there. With the turn card hidden the
  * UI is the whole picture and the safe area starts at its top, where Maps
  * pins the card, and the crop cuts the card's rows off (cardCut). The
  * numbers are replaced in place; the rest of the file stays byte for
@@ -216,12 +216,14 @@ function setNumbers(text, spans, w) {
 /* {dpi, card} of `cur` when it is the edit of `orig` at one of DENSITIES
  * and CARDS, else null. */
 function edited(orig, cur) {
-    for (var c = 0; c < CARDS.length; c++) {
-        for (var i = 0; i < DENSITIES.length; i++) {
-            try { if (transform(orig, DENSITIES[i], CARDS[c]) === cur) return { dpi: DENSITIES[i], card: CARDS[c] }; } catch (e) { return null; }
-        }
-    }
-    return null;
+    var lc = layout(cur);
+    if (lc.err) return null;
+    var dpi = lc.spans[lc.codec + 'REPORTED_SCREEN_DENSITY'][2];
+    var top = lc.spans[DIMS + 'SA_OFFSET_TOPPIXELS'][2];
+    if (DENSITIES.indexOf(dpi) < 0) return null;
+    var card = top === GEOMETRY.shown.safe.y ? 'shown' : top === GEOMETRY.hidden.safe.y ? 'hidden' : null;
+    if (!card) return null;
+    try { return transform(orig, dpi, card) === cur ? { dpi: dpi, card: card } : null; } catch (e) { return null; }
 }
 
 /* Why `cur` is not the file `orig` is the original of, or null: the same
