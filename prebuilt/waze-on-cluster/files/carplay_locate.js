@@ -123,9 +123,10 @@ Image.prototype.rel = function (pos, next) {
 };
 /* The `call rel32` instructions in [start, end): [{ at, to }]. */
 Image.prototype.calls = function (start, end) {
-    var out = [];
-    for (var p = start; p + 5 <= end; p++) {
-        if (this.buf[p] === 0xe8) { var to = this.rel(p + 1, p + 5); if (to !== null) out.push({ at: p, to: to }); }
+    var out = [], buf = this.buf;
+    for (var p = buf.indexOf(0xe8, start); p >= 0 && p + 5 <= end; p = buf.indexOf(0xe8, p + 1)) {
+        var to = this.rel(p + 1, p + 5);
+        if (to !== null) out.push({ at: p, to: to });
     }
     return out;
 };
@@ -170,11 +171,30 @@ function funcStarts(buf, eh) {
 
 /* Offsets matching `pat` (bytes, null = any) in [start, end). */
 function scan(buf, start, end, pat) {
-    var out = [];
-    for (var i = start; i + pat.length <= end; i++) {
-        if (buf[i] !== pat[0]) continue;
-        for (var j = 1; j < pat.length && (pat[j] === null || buf[i + j] === pat[j]); j++);
-        if (j === pat.length) out.push(i);
+    var out = [], plen = pat.length;
+    if (end - start >= 256) {
+        var bestOff = -1, bestLen = 0, runOff = -1, runLen = 0;
+        for (var k = 0; k < plen; k++) {
+            if (pat[k] !== null) {
+                if (runLen === 0) runOff = k;
+                if (++runLen > bestLen) { bestLen = runLen; bestOff = runOff; }
+            } else runLen = 0;
+        }
+        if (bestLen >= 2) {
+            var needle = Buffer.from(pat.slice(bestOff, bestOff + bestLen));
+            var last = end - plen + bestOff;
+            for (var idx = buf.indexOf(needle, start + bestOff); idx >= 0 && idx <= last; idx = buf.indexOf(needle, idx + 1)) {
+                var i = idx - bestOff, j = 0;
+                for (; j < plen; j++) if (pat[j] !== null && buf[i + j] !== pat[j]) break;
+                if (j === plen) out.push(i);
+            }
+            return out;
+        }
+    }
+    for (var i = start; i + plen <= end; i++) {
+        if (pat[0] !== null && buf[i] !== pat[0]) continue;
+        for (var j = 1; j < plen && (pat[j] === null || buf[i + j] === pat[j]); j++);
+        if (j === plen) out.push(i);
     }
     return out;
 }
@@ -199,13 +219,13 @@ function namedString(buf, key, re, label) {
 /* The rip-relative lea instructions (REX.W 8d, mod 00 rm 101) whose target is
  * one of `offs`: { off: [lea offsets] }. */
 function leaRefs(im, offs) {
-    var want = {}, out = {}, buf = im.buf;
+    var want = {}, out = {}, buf = im.buf, end = im.exec.end;
+    var base = im.va(im.exec.off) - im.exec.off;
     offs.forEach(function (o) { var va = im.va(o); if (va !== null) { want[va] = o; out[o] = []; } });
-    for (var p = im.exec.off + 1; p + 6 <= im.exec.end; p++) {
-        if (buf[p] !== 0x8d || (buf[p - 1] & 0xfb) !== 0x48 || (buf[p + 1] & 0xc7) !== 0x05) continue;
-        var va = im.va(p + 6);
-        var t = va === null ? null : want[(va + buf.readInt32LE(p + 2)) >>> 0];
-        if (t !== undefined && t !== null) out[t].push(p - 1);
+    for (var p = buf.indexOf(0x8d, im.exec.off + 1); p >= 0 && p + 6 <= end; p = buf.indexOf(0x8d, p + 1)) {
+        if ((buf[p - 1] & 0xfb) !== 0x48 || (buf[p + 1] & 0xc7) !== 0x05) continue;
+        var t = want[(base + p + 6 + buf.readInt32LE(p + 2)) >>> 0];
+        if (t !== undefined) out[t].push(p - 1);
     }
     return out;
 }
@@ -719,26 +739,25 @@ function locateMapUrl(im, res, sp, r, rela, inits) {
 
 /* requestStream sends the phone ShowUI(alternateDisplayUrl().c_str(), uuid):
  * the cluster display's URL, a global std::string built from ALT_URL, read
- * through its getter. The edit hands ShowUI SHOWUI_URL instead, held in the
- * bytes of the log text of that same call's result check: patched, the text
- * up to `ShowUI(`, its NUL, then the URL (SHOWUI_FORM). The call site
+ * through its getter. The edit hands ShowUI SHOWUI_URL instead, the map
+ * alone (the URL the map URL edit writes), so the phone draws no cards of
+ * its own on the cluster map. It is held in the bytes of the log text of
+ * that same call's result check: patched, the text up to `ShowUI(`, its
+ * NUL, then the URL, NULs after it (SHOWUI_FORM). The call site
  * `call getter ; mov rdi,rN ; mov rsi,[rax]` (either order of the two movs)
- * becomes `mov rdi,rN ; lea rsi,[rip+URL] ; nop`, the same 11 bytes. */
+ * becomes `mov rdi,rN ; lea rsi,[rip+URL] ; nop`, the same 11 bytes.
+ *   The log text holding SHOWUI_ETA_URL at the same place (SHOWUI_ETA_FORM),
+ * with the same call site, is the form releases 0.10.4 to 0.14.31 patched
+ * with, the phone's arrival-time card on the map: 'eta', which the patch
+ * replaces and a revert restores. */
 var ALT_URL = 'maps:/car/instrumentcluster';
-var COCKPIT_MAP_ONLY_SHOWUI = (function () {
-    try {
-        var _fs = require('fs');
-        var cf = _fs.existsSync('/var/opt/waze-on-cluster/current/waze-on-cluster.conf')
-            ? '/var/opt/waze-on-cluster/current/waze-on-cluster.conf'
-            : '/var/opt/waze-on-cluster/waze-on-cluster.conf';
-        return _fs.existsSync(cf) && /^\s*tex_size\s*=\s*1632x720\b/m.test(_fs.readFileSync(cf, 'utf8'));
-    } catch (e) { return false; }
-})();
-/* COCKPIT_MAP_ONLY_SHOWUI */
-var SHOWUI_URL = COCKPIT_MAP_ONLY_SHOWUI ? (ALT_URL + '/map') : (ALT_URL + '?showETA=yes');
+var SHOWUI_URL = MAP_URL;
+var SHOWUI_ETA_URL = ALT_URL + '?showETA=yes';
 var SHOWUI_TEXT = 'mCinemoCarPlay->ShowUI(';
-var SHOWUI_FORM = Buffer.from(SHOWUI_TEXT + '\0' + SHOWUI_URL + '\0', 'latin1');
-var SHOWUI_LEN = SHOWUI_FORM.length, SHOWUI_AT = SHOWUI_TEXT.length + 1, SHOWUI_CALL = 11;
+var SHOWUI_ETA_FORM = Buffer.from(SHOWUI_TEXT + '\0' + SHOWUI_ETA_URL + '\0', 'latin1');
+var SHOWUI_LEN = SHOWUI_ETA_FORM.length, SHOWUI_AT = SHOWUI_TEXT.length + 1, SHOWUI_CALL = 11;
+var SHOWUI_FORM = Buffer.alloc(SHOWUI_LEN);
+SHOWUI_FORM.write(SHOWUI_TEXT + '\0' + SHOWUI_URL + '\0', 'latin1');
 /* The check's log text as built: the expression the call was written as. */
 var SHOWUI_EXPR = /^mCinemoCarPlay->ShowUI\( ::(?:\w+::)*CarPlayConstantsRepository::alternateDisplayUrl\(\)\.c_str\(\), /;
 var MOV_RSI_RAX = [0x48, 0x8b, 0x30], LEA_RSI = Buffer.from([0x48, 0x8d, 0x35]);
@@ -843,9 +862,10 @@ function branchIntoWhyNot(im, rs, a, b) {
  * URL with carplay.conf's SHOW_UI_OPTIONS itself.
  *   The log text: the one string starting `mCinemoCarPlay->ShowUI(`,
  * reading as the check of `ShowUI( …alternateDisplayUrl().c_str(), …`
- * (stock) or as SHOWUI_FORM (patched); without either, a NUL at either of
- * SHOWUI_FORM's NULs (the stock text has none in its first SHOWUI_LEN bytes)
- * is a write of ours cut short ('mixed'). It is loaded by one lea, in
+ * (stock), as SHOWUI_FORM (patched) or as SHOWUI_ETA_FORM ('eta'); without
+ * either, a NUL where both forms have one, after `ShowUI(` or at the end
+ * (the stock text has none in its first SHOWUI_LEN bytes), is a write of
+ * ours cut short ('mixed'). It is loaded by one lea, in
  * requestStream (the function loading its own name at its entry), nothing
  * else loads inside it but, at the URL, the call site's lea, and no RELA
  * addend points into it.
@@ -857,13 +877,15 @@ function branchIntoWhyNot(im, rs, a, b) {
  * patched form (or, cut short, a mix of the two), followed by the ShowUI
  * call and its result's check with the log text; no branch lands inside it.
  * strIs and callIs say which form each site holds: 'stock', 'patched' or
- * 'mixed'. */
+ * 'mixed', and strIs 'eta' for the form with the arrival-time card (its
+ * call site reads 'patched'). */
 function locateShowUi(im, str, refs, inits, rela) {
     if (!str.setShowUi.err) return { ok: false, na: true, reason: 'ShowUI URL: not applicable (the build adds carplay.conf\'s SHOW_UI_OPTIONS to it)' };
     if (!im.starts.length) return { ok: false, reason: 'ShowUI URL: no function table' };
     if (str.showUi.err) return { ok: false, reason: 'ShowUI URL: ' + str.showUi.err.replace(/^self-start: ShowUI string/, 'ShowUI log text') };
     var buf = im.buf, s = str.showUi.off;
     var strIs = buf.slice(s, s + SHOWUI_LEN).equals(SHOWUI_FORM) ? 'patched'
+        : buf.slice(s, s + SHOWUI_LEN).equals(SHOWUI_ETA_FORM) ? 'eta'
         : buf[s + SHOWUI_AT - 1] === 0 || buf[s + SHOWUI_LEN - 1] === 0 ? 'mixed'
         : SHOWUI_EXPR.test(stringAt(buf, s)) ? 'stock' : null;
     if (!strIs) return { ok: false, reason: 'ShowUI URL: ShowUI not called with the alternate display URL' };
@@ -911,11 +933,38 @@ function locateShowUi(im, str, refs, inits, rela) {
     if (rela.some(function (a) { return a >= sVa && a < sVa + SHOWUI_LEN; })) return { ok: false, reason: 'ShowUI URL: a data pointer into the log text' };
     return {
         ok: true, str: s, len: SHOWUI_LEN, call: at, callLen: SHOWUI_CALL, url: url, getter: getter.off, requestStream: rs.off,
-        strIs: strIs, callIs: win.is, strBytes: SHOWUI_FORM.toString('hex'), callBytes: win.patched.toString('hex'), callStock: win.stock.toString('hex'),
+        strIs: strIs, callIs: win.is, strBytes: SHOWUI_FORM.toString('hex'), strEtaBytes: SHOWUI_ETA_FORM.toString('hex'),
+        callBytes: win.patched.toString('hex'), callStock: win.stock.toString('hex'),
     };
 }
 
 /* ---- relocations and version -------------------------------------------- */
+
+function parseRelocs(im) {
+    if (im._relocs) return im._relocs;
+    var parsed = { all: null, rel: [], addends: [] };
+    if (im.dynBad) { parsed.all = 'relocations not readable'; return (im._relocs = parsed); }
+    if (!im.dyn) return (im._relocs = parsed);
+    var buf = im.buf, d = {};
+    for (var o = im.dyn.off; o + 16 <= im.dyn.off + im.dyn.size; o += 16) {
+        var tag = u64(buf, o);
+        if (tag === 0) break;
+        if (tag !== null) d[tag] = u64(buf, o + 8);
+    }
+    if (d[22] !== undefined || (d[30] & 4)) { parsed.all = 'text relocations'; return (im._relocs = parsed); }      /* DT_TEXTREL, DF_TEXTREL */
+    if (d[17] !== undefined || d[36] !== undefined) { parsed.all = 'relocations not readable'; return (im._relocs = parsed); }   /* DT_REL, DT_RELR */
+    [[7, 8], [23, 2]].forEach(function (t) {                                  /* DT_RELA/RELASZ, DT_JMPREL/PLTRELSZ */
+        if (d[t[0]] === undefined) return;
+        var at = d[t[0]] === null ? null : im.off(d[t[0]]), n = d[t[1]] || 0;
+        if (at === null || at + n > buf.length) { parsed.all = 'relocations not readable'; return; }
+        for (var r = at; r + 24 <= at + n; r += 24) {
+            var v = u64(buf, r), a = u64(buf, r + 16);
+            if (v !== null) parsed.rel.push(v);
+            if (a !== null) parsed.addends.push(a);
+        }
+    });
+    return (im._relocs = parsed);
+}
 
 /* The edits the loader would rewrite: all of them with text relocations or
  * relocations this cannot read (REL, RELR, or a dynamic segment or table
@@ -924,31 +973,12 @@ function locateShowUi(im, str, refs, inits, rela) {
  * PLT) overlap; and the addends of those relocations, the addresses they
  * store. { all: why or null, edits, addends } */
 function relocated(im, regions) {
-    var out = { all: null, edits: [], addends: [] };
-    if (im.dynBad) { out.all = 'relocations not readable'; return out; }
-    if (!im.dyn) return out;
-    var buf = im.buf, d = {}, rel = [];
-    for (var o = im.dyn.off; o + 16 <= im.dyn.off + im.dyn.size; o += 16) {
-        var tag = u64(buf, o);
-        if (tag === 0) break;
-        if (tag !== null) d[tag] = u64(buf, o + 8);
-    }
-    if (d[22] !== undefined || (d[30] & 4)) { out.all = 'text relocations'; return out; }      /* DT_TEXTREL, DF_TEXTREL */
-    if (d[17] !== undefined || d[36] !== undefined) { out.all = 'relocations not readable'; return out; }   /* DT_REL, DT_RELR */
-    [[7, 8], [23, 2]].forEach(function (t) {                                  /* DT_RELA/RELASZ, DT_JMPREL/PLTRELSZ */
-        if (d[t[0]] === undefined) return;
-        var at = d[t[0]] === null ? null : im.off(d[t[0]]), n = d[t[1]] || 0;
-        if (at === null || at + n > buf.length) { out.all = 'relocations not readable'; return; }
-        for (var r = at; r + 24 <= at + n; r += 24) {
-            var v = u64(buf, r), a = u64(buf, r + 16);
-            if (v !== null) rel.push(v);
-            if (a !== null) out.addends.push(a);
-        }
-    });
+    var parsed = parseRelocs(im);
+    var out = { all: parsed.all, edits: [], addends: parsed.addends };
     if (out.all) return out;
     regions.forEach(function (g) {
         var va = im.va(g[1]);
-        if (va !== null && rel.some(function (v) { return v + 8 > va && v < va + g[2]; }) && out.edits.indexOf(g[0]) < 0) out.edits.push(g[0]);
+        if (va !== null && parsed.rel.some(function (v) { return v + 8 > va && v < va + g[2]; }) && out.edits.indexOf(g[0]) < 0) out.edits.push(g[0]);
     });
     return out;
 }
@@ -956,8 +986,15 @@ function relocated(im, regions) {
 /* The version of package `pkg` (carplay by default) its debug source paths
  * name, or null. */
 function version(buf, pkg) {
-    var re = new RegExp('/usr/src/debug/' + (pkg || 'carplay') + '/([0-9][0-9.]*)\\+', 'g'), text = buf.toString('latin1'), m, seen = [];
-    while ((m = re.exec(text))) if (seen.indexOf(m[1]) < 0) seen.push(m[1]);
+    var needle = Buffer.from('/usr/src/debug/' + (pkg || 'carplay') + '/', 'latin1'), seen = [];
+    for (var i = buf.indexOf(needle); i >= 0; i = buf.indexOf(needle, i + 1)) {
+        var s = i + needle.length, e = s;
+        while (e < buf.length && ((buf[e] >= 0x30 && buf[e] <= 0x39) || buf[e] === 0x2e)) e++;
+        if (e > s && buf[s] >= 0x30 && buf[s] <= 0x39 && buf[e] === 0x2b) {
+            var v = buf.toString('latin1', s, e);
+            if (seen.indexOf(v) < 0) seen.push(v);
+        }
+    }
     return seen.length === 1 ? seen[0] : null;
 }
 
@@ -1067,7 +1104,11 @@ function sha256(b) { return require('crypto').createHash('sha256').update(b).dig
 
 module.exports = {
     locate: locate, buildId: elfBuildId, SINK_STOCK: SINK_STOCK, MAP_URL: MAP_URL, MAP_URL_FORMS: FORMS, SHOWUI_URL: SHOWUI_URL, ALT_URL: ALT_URL,
+    SHOWUI_ETA_URL: SHOWUI_ETA_URL,
     stockOriginal: stockOriginal, partsDiffering: partsDiffering,
+    /* both patchers' words for a file another build than its backup by its
+     * build-id: a car software update replaced it */
+    BUILD_ID_DIFFERS: 'its build-id differs',
     /* the ELF reading aapd_locate.js shares */
     elf: { parseElf: parseElf, Image: Image, noteBuildId: buildId, scan: scan, namedString: namedString, leaRefs: leaRefs,
            funcOfString: funcOfString, relocated: relocated, hex32: hex32, version: version,

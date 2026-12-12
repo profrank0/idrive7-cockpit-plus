@@ -6,12 +6,12 @@
       "kind": "tool",
       "title": "Cluster renderer",
       "description": "Draws every app's layers on the instrument cluster and the HUD, sharing the display slots and one upload budget",
-      "version": "2.9.9",
+      "version": "2.9.11",
       "artifact": {
-        "name": "cluster-render@2.9.9.tgz",
-        "size": 13379822,
-        "sha256": "0a7468662afdc87b1d7ef7dad29061f7d0f2b95f4b2d7ea120edbbeca8b3e527",
-        "url": "cluster-render@2.9.9.tgz"
+        "name": "cluster-render@2.9.11.tgz",
+        "size": 1153721,
+        "sha256": "11b08de92f527d017c45f917707e31513981607206b488419074d23da6691a6f",
+        "url": "cluster-render@2.9.11.tgz"
       },
       "requires": {
         "mgu-deploy": "0.4.0"
@@ -141,6 +141,14 @@
         "vi": {
           "title": "Trình hiển thị bảng đồng hồ",
           "description": "Vẽ các lớp của mọi ứng dụng trên bảng đồng hồ và HUD, dùng chung các vị trí hiển thị và một hạn mức tải lên"
+        },
+        "zh-CN": {
+          "title": "仪表盘渲染器",
+          "description": "在仪表盘和 HUD 上绘制所有应用的图层，共享显示槽位和同一上传额度"
+        },
+        "zh-TW": {
+          "title": "儀表板繪製器",
+          "description": "在儀表板與 HUD 上繪製所有應用程式的圖層，共用顯示欄位與同一份上傳額度"
         }
       }
     },
@@ -149,13 +157,22 @@
       "kind": "tool",
       "title": "Cockpit+ FullView Companion",
       "description": "Configures waze-on-cluster for pure 1632x720 FullView CarPlay/AMAP/Baidu map projection alongside Cockpit+ by disabling overlapping C++ speed/guidance/trip pods cleanly and reversibly",
-      "texts": {},
+      "texts": {
+        "zh-CN": {
+          "title": "Cockpit+ 全屏地图伴侣工具",
+          "description": "为 Cockpit+ 自动配置全屏 1632x720 仪表地图托管环境，自动修复旧版 cluster-render.local.conf 冲突并可逆关闭重叠的 C++ 浮窗"
+        },
+        "zh-TW": {
+          "title": "Cockpit+ 全螢幕地圖伴侶工具",
+          "description": "為 Cockpit+ 自動設定全螢幕 1632x720 儀錶地圖託管環境，自動修復舊版 cluster-render.local.conf 衝突並可逆關閉重疊的 C++ 浮窗"
+        }
+      },
       "author": "Hyperionism",
       "version": "1.1.0",
       "artifact": {
         "name": "cockpit-fullview@1.1.0.tgz",
         "size": 4645,
-        "sha256": "6ee725bb32a4ba9cf97664061dda7503c44e2fa3c17a4810f0fc0310d2a870b5",
+        "sha256": "761b3c35447b626ef9ecf37db236086d2ab7d682c2a0d879667eeb3c0798e5f1",
         "url": "cockpit-fullview@1.1.0.tgz"
       },
       "uninstallable": true,
@@ -164,164 +181,20 @@
       ]
     },
     {
-      "id": "mgu-render",
-      "kind": "tool",
-      "title": "Renderer",
-      "description": "Draws apps' screens on the GPU, over the HMI or inside the app's page",
-      "version": "0.6.26",
-      "artifact": {
-        "name": "mgu-render@0.6.26.tgz",
-        "size": 104171,
-        "sha256": "267e5409f6e9a9809191ac2371b1d6de23766660728f283bc3ef500c80cabc21",
-        "url": "mgu-render@0.6.26.tgz"
-      },
-      "requires": {
-        "mgu-deploy": "0.6.9"
-      },
-      "optional": true,
-      "mguHmi": [
-        "ID7",
-        "ID8"
-      ],
-      "mguProvides": "renderer",
-      "texts": {
-        "ar": {
-          "title": "العارض",
-          "description": "يرسم شاشات التطبيقات باستخدام وحدة معالجة الرسومات، فوق واجهة HMI أو داخل صفحة التطبيق"
-        },
-        "cs": {
-          "title": "Renderer",
-          "description": "Vykresluje obrazovky aplikací na GPU, nad HMI nebo uvnitř stránky aplikace"
-        },
-        "da": {
-          "title": "Renderer",
-          "description": "Tegner apps' skærme på GPU'en, oven på HMI'en eller inde på appens side"
-        },
-        "de": {
-          "title": "Renderer",
-          "description": "Zeichnet die Bildschirme von Apps auf der GPU, über dem HMI oder in der Seite der App"
-        },
-        "el": {
-          "title": "Απόδοση γραφικών",
-          "description": "Σχεδιάζει τις οθόνες των εφαρμογών στη GPU, πάνω από το HMI ή μέσα στη σελίδα της εφαρμογής"
-        },
-        "es-US": {
-          "title": "Renderizador",
-          "description": "Dibuja las pantallas de las apps en la GPU, sobre el HMI o dentro de la página de la app"
-        },
-        "es": {
-          "title": "Renderizador",
-          "description": "Dibuja las pantallas de las apps en la GPU, sobre el HMI o dentro de la página de la app"
-        },
-        "fi": {
-          "title": "Renderöijä",
-          "description": "Piirtää sovellusten näkymät GPU:lla HMI:n päälle tai sovelluksen sivulle"
-        },
-        "fr-CA": {
-          "title": "Moteur de rendu",
-          "description": "Dessine les écrans des applis sur le GPU, par-dessus l'IHM ou dans la page de l'appli"
-        },
-        "fr": {
-          "title": "Moteur de rendu",
-          "description": "Dessine les écrans des apps sur le GPU, par-dessus l'IHM ou dans la page de l'app"
-        },
-        "he": {
-          "title": "מנוע רינדור",
-          "description": "מצייר את מסכי האפליקציות במעבד הגרפי, מעל ממשק ה-HMI או בתוך דף האפליקציה"
-        },
-        "hu": {
-          "title": "Renderelő",
-          "description": "Az alkalmazások képernyőit a GPU-n rajzolja, a HMI fölé vagy az alkalmazás oldalán belül"
-        },
-        "id": {
-          "title": "Renderer",
-          "description": "Menggambar layar aplikasi di GPU, di atas HMI atau di dalam halaman aplikasi"
-        },
-        "it": {
-          "title": "Renderer",
-          "description": "Disegna le schermate delle app sulla GPU, sopra l'HMI o nella pagina dell'app"
-        },
-        "ja": {
-          "title": "レンダラー",
-          "description": "アプリの画面を GPU で描画し、HMI の上またはアプリのページ内に表示します"
-        },
-        "ko": {
-          "title": "렌더러",
-          "description": "GPU로 앱 화면을 그려 HMI 위 또는 앱 페이지 안에 표시합니다"
-        },
-        "nb": {
-          "title": "Gjengiver",
-          "description": "Tegner appenes skjermbilder med GPU-en, over HMI-en eller inne på appens side"
-        },
-        "nl": {
-          "title": "Renderer",
-          "description": "Tekent de schermen van apps op de GPU, over de HMI of binnen de pagina van de app"
-        },
-        "pl": {
-          "title": "Renderer",
-          "description": "Rysuje ekrany aplikacji na GPU, nad HMI lub wewnątrz strony aplikacji"
-        },
-        "pt-BR": {
-          "title": "Renderizador",
-          "description": "Desenha as telas dos apps na GPU, sobre o HMI ou dentro da página do app"
-        },
-        "pt": {
-          "title": "Renderizador",
-          "description": "Desenha os ecrãs das apps na GPU, sobre o HMI ou dentro da página da app"
-        },
-        "ro": {
-          "title": "Renderer",
-          "description": "Desenează ecranele aplicațiilor pe GPU, peste HMI sau în pagina aplicației"
-        },
-        "ru": {
-          "title": "Рендерер",
-          "description": "Отрисовывает экраны приложений на GPU поверх HMI или внутри страницы приложения"
-        },
-        "sk": {
-          "title": "Renderer",
-          "description": "Vykresľuje obrazovky aplikácií na GPU, nad HMI alebo vnútri stránky aplikácie"
-        },
-        "sl": {
-          "title": "Renderer",
-          "description": "Riše zaslone aplikacij na GPU, nad HMI ali znotraj strani aplikacije"
-        },
-        "sv": {
-          "title": "Renderare",
-          "description": "Ritar appars skärmar på GPU:n, ovanpå HMI:t eller inuti appens sida"
-        },
-        "th": {
-          "title": "ตัวเรนเดอร์",
-          "description": "วาดหน้าจอของแอปด้วย GPU บน HMI หรือภายในหน้าของแอป"
-        },
-        "tr": {
-          "title": "Oluşturucu",
-          "description": "Uygulama ekranlarını GPU üzerinde, HMI'ın üstünde veya uygulamanın sayfasında çizer"
-        },
-        "uk": {
-          "title": "Рендерер",
-          "description": "Відмальовує екрани програм на GPU поверх HMI або всередині сторінки програми"
-        },
-        "vi": {
-          "title": "Trình kết xuất",
-          "description": "Vẽ màn hình của ứng dụng bằng GPU, đè lên HMI hoặc bên trong trang của ứng dụng"
-        }
-      }
-    },
-    {
       "id": "waze-on-cluster",
       "kind": "tool",
       "title": "Maps on cluster",
       "description": "Runs the cluster map in the background. It is installed with the Maps on cluster app, which you use to control it.",
-      "version": "2.9.7",
+      "version": "2.9.8",
       "artifact": {
-        "name": "waze-on-cluster@2.9.7.tgz",
-        "size": 2891937,
-        "sha256": "72b2153803fa87563a55a1c8c012043dcab2ffb26e5d9b76c57ef9ef8715ffc0",
-        "url": "waze-on-cluster@2.9.7.tgz"
+        "name": "waze-on-cluster@2.9.8.tgz",
+        "size": 4193868,
+        "sha256": "d7f7b7e085ed49191bb568ebf6c25458ce9ac0d6c60838b82b9f1a4e08004255",
+        "url": "waze-on-cluster@2.9.8.tgz"
       },
       "requires": {
-        "mgu-deploy": "0.7.17",
-        "cluster-render": "2.9.9"
+        "mgu-deploy": "0.8.35",
+        "cluster-render": "2.9.11"
       },
       "mguHmi": [
         "ID7"
@@ -447,6 +320,14 @@
         "vi": {
           "title": "Bản đồ trên bảng đồng hồ",
           "description": "Chạy bản đồ trên bảng đồng hồ ở chế độ nền. Được cài cùng ứng dụng Bản đồ trên bảng đồng hồ, nơi bạn điều khiển nó."
+        },
+        "zh-CN": {
+          "title": "地图仪表盘显示",
+          "description": "在后台运行仪表盘地图。随“地图仪表盘显示”应用一起安装，在应用中进行控制。"
+        },
+        "zh-TW": {
+          "title": "地圖儀表板顯示",
+          "description": "在背景執行儀表板地圖。隨「地圖儀表板顯示」App 一起安裝，並在 App 中控制。"
         }
       }
     },
@@ -454,27 +335,27 @@
       "id": "id7_cockpit_plus",
       "kind": "app",
       "title": "Cockpit+ (EN/RO)",
-      "description": "Cockpit+ 0.9.26 (Hyperionism) + English implicit, limba romana si harta pastrata pe bord in timpul apelurilor.",
+      "description": "Cockpit+ 0.9.29 (Hyperionism) + English implicit, limba romana si harta pastrata pe bord in timpul apelurilor.",
       "texts": {
         "ro": {
           "title": "Cockpit+ (EN/RO)",
           "description": "Telemetrie live, harta CarPlay pe tot bordul (FullView), widgeturi si HUD. Meniu in engleza si romana."
         }
       },
-      "version": "0.9.27",
+      "version": "0.9.30",
       "artifact": {
-        "name": "id7_cockpit_plus@0.9.27.tgz",
-        "size": 5174888,
-        "sha256": "f554b6129463266e84cb510803046aacd54a489394fff4c28945376e08f2edd4",
-        "url": "id7_cockpit_plus@0.9.27.tgz"
+        "name": "id7_cockpit_plus@0.9.30.tgz",
+        "size": 5166867,
+        "sha256": "b19cddf29cf10c83cca4ca79e23ad98e0747b9124eba36ab42b320b6debf9a52",
+        "url": "id7_cockpit_plus@0.9.30.tgz"
       },
       "uninstallable": true,
       "mguHmi": [
         "ID7"
       ],
       "requires": {
-        "cluster-render": "2.9.9",
-        "waze-on-cluster": "2.9.7",
+        "cluster-render": "2.9.11",
+        "waze-on-cluster": "2.9.8",
         "cockpit-fullview": "1.1.0"
       },
       "icon": "id7_cockpit_plus.png",
@@ -485,16 +366,16 @@
       "kind": "app",
       "title": "Maps on cluster",
       "description": "Shows the CarPlay or Android Auto map on the instrument cluster, and on the HUD if you choose. On supported cars it turns on by itself after you install it and restart the head unit.",
-      "version": "0.6.17",
+      "version": "0.7.1",
       "artifact": {
-        "name": "robertn_waze_cluster@0.6.17.tgz",
-        "size": 95688,
-        "sha256": "7134f3ab7daa97ee3447f180e04eab47d2f699dbfbddedcbb3069f6fc3c65b2d",
-        "url": "robertn_waze_cluster@0.6.17.tgz"
+        "name": "robertn_waze_cluster@0.7.1.tgz",
+        "size": 110505,
+        "sha256": "aa6109349fd8666bcb2913b83d503858b5bd8000f47b6c97e64a214ae9e3b417",
+        "url": "robertn_waze_cluster@0.7.1.tgz"
       },
       "build": "unit",
       "requires": {
-        "waze-on-cluster": "2.9.7"
+        "waze-on-cluster": "2.9.8"
       },
       "mguHmi": [
         "ID7"
@@ -620,6 +501,14 @@
         "vi": {
           "title": "Bản đồ trên bảng đồng hồ",
           "description": "Hiển thị bản đồ CarPlay hoặc Android Auto trên bảng đồng hồ, và trên HUD nếu bạn chọn. Trên xe được hỗ trợ, tự bật sau khi cài đặt và khởi động lại hệ thống."
+        },
+        "zh-CN": {
+          "title": "地图仪表盘显示",
+          "description": "在仪表盘上显示 CarPlay 或 Android Auto 地图，也可选择显示在 HUD 上。在支持的车辆上，安装并重启主机后自动开启。"
+        },
+        "zh-TW": {
+          "title": "地圖儀表板顯示",
+          "description": "在儀表板上顯示 CarPlay 或 Android Auto 地圖，也可選擇顯示在 HUD 上。在支援的車輛上，安裝並重新啟動主機後自動開啟。"
         }
       },
       "icon": "robertn_waze_cluster.png",
