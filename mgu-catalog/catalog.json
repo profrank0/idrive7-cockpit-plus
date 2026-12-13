@@ -342,12 +342,12 @@
           "description": "Telemetrie live, harta CarPlay pe tot bordul (FullView), widgeturi si HUD. Meniu in engleza si romana."
         }
       },
-      "version": "0.9.30",
+      "version": "0.9.31",
       "artifact": {
-        "name": "id7_cockpit_plus@0.9.30.tgz",
-        "size": 5166867,
-        "sha256": "b19cddf29cf10c83cca4ca79e23ad98e0747b9124eba36ab42b320b6debf9a52",
-        "url": "id7_cockpit_plus@0.9.30.tgz"
+        "name": "id7_cockpit_plus@0.9.31.tgz",
+        "size": 5160432,
+        "sha256": "4c0072cfb660ad4025ca9258837f32a8f947c26f8a41ddeb1d53b24a3d1717f8",
+        "url": "id7_cockpit_plus@0.9.31.tgz"
       },
       "uninstallable": true,
       "mguHmi": [
@@ -359,7 +359,7 @@
         "cockpit-fullview": "1.1.0"
       },
       "icon": "id7_cockpit_plus.png",
-      "iconSha256": "86f776718f7ac82e6c6732f4a4c2a4cb3c7bc35af8db55645ed32400b5356e8a"
+      "iconSha256": "53d5d0fe58262850312cbc52e202ba487e758625291d5545a9b1a3d8c78a672f"
     },
     {
       "id": "robertn_waze_cluster",

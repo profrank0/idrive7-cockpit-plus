@@ -469,7 +469,7 @@
       "kind": "app",
       "title": "Cockpit+ (EN/RO)",
       "description": "Cockpit+ for BMW iDrive 7 (KOMBI4 + HUD), English and Romanian: FullView CarPlay / Android Auto map on the cluster, Center Small Map and Pure Stock modes, speedometer, BC cards (Efficiency, Vehicle Health), turn card and ETA, HUD; the map stays on during phone calls",
-      "version": "0.9.30",
+      "version": "0.9.31",
       "mguHmi": [
         "ID7"
       ],
@@ -479,7 +479,6 @@
         "waze-on-cluster": "2.9.8",
         "cockpit-fullview": "1.1.0"
       },
-      "icon": "apps/id7_cockpit_plus/icon.png",
       "build": {
         "python": "vendor/cauliflowermossgrape-idrive7-apps/kit/tools/build.py",
         "args": [
@@ -488,9 +487,9 @@
           "--language",
           "en",
           "--omit-sdk",
-          "id7_cockpit_plus"
+          "{id}"
         ],
-        "output": "dist/id7_cockpit_plus",
+        "output": "dist/{id}@{version}.tgz",
         "shared": [
           "apps/id7_cockpit_plus",
           "shared",
