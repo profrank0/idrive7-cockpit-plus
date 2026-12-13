@@ -90,7 +90,7 @@ other app from it. To go back, remove the same components and install them from 
 
 | Component | Kind | Version | Purpose |
 | :--- | :--- | :--- | :--- |
-| **`id7_cockpit_plus`** | App | `0.9.30` | **Cockpit+ (EN/RO)**: FullView map, Center Small Map and Pure Stock modes, speedometer, right-side BC cards, turn card and ETA, HUD, Position Studio |
+| **`id7_cockpit_plus`** | App | `0.9.31` | **Cockpit+ (EN/RO)**: FullView map, Center Small Map and Pure Stock modes, speedometer, right-side BC cards, turn card and ETA, HUD, Position Studio |
 | **`cluster-render`** | Tool | `2.9.11` | Cluster/HUD compositor (`1632x720`, host layers, GPU text layers, feathered KOMBI4 bezel mask) |
 | **`waze-on-cluster`** | Tool | `2.9.8` | CarPlay / Android Auto map decoder for the cluster (`1632x720`, centred safe area, standby keep-alive) and HUD |
 | **`cockpit-fullview`** | Tool | `1.1.0` | Repairs conflicting `cluster-render.local.conf` overrides, reversibly |
@@ -121,7 +121,7 @@ python3 vendor/cauliflowermossgrape-idrive7-apps/kit/tools/build.py --app-root .
 REQUIRE_DIST=1 node test/run_tests.js
 ```
 
-The build writes `dist/id7_cockpit_plus@0.9.30.tgz`. Its content is the package in `mgu-catalog/`.
+The build writes `dist/id7_cockpit_plus@0.9.31.tgz`. Its content is the package in `mgu-catalog/`.
 The Romanian dictionary is `vendor/cauliflowermossgrape-idrive7-apps/kit/runtime/locales/ro.tsv` / `ro.json`
 (`English<TAB>Romanian`).
 

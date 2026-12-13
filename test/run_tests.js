@@ -3355,7 +3355,10 @@ function inBox(x, y, box) {
         const repoApp = mguRepo.components.find((c) => c.id === 'id7_cockpit_plus');
         assert(repoTool && repoTool.kind === 'tool' && fs.existsSync(path.join(ROOT, repoTool.path, 'component.json')));
         assert(repoApp && repoApp.version === appSpec.version);
-        assert(fs.existsSync(path.join(ROOT, repoApp.icon)));
+        // the Store shows icon.png in the app's folder (an entry's icon is relative to that folder)
+        assert(!repoApp.icon && fs.existsSync(path.join(ROOT, repoApp.path, 'icon.png')));
+        assert.deepStrictEqual(repoApp.build.args.slice(-1), ['{id}']);
+        assert.strictEqual(repoApp.build.output, 'dist/{id}@{version}.tgz');
         assert(fs.existsSync(path.join(ROOT, repoApp.build.python)));
 
         const pkgJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));

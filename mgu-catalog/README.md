@@ -4,7 +4,7 @@ Everything needed to install Cockpit+ on a BMW with iDrive 7 (MGU) from MGU Stor
 
 | Component | Version | |
 |---|---|---|
-| Cockpit+ (EN/RO) `id7_cockpit_plus` | 0.9.30 | Hyperionism's Cockpit+ 0.9.29 + English by default, Romanian, the cluster map kept during phone calls |
+| Cockpit+ (EN/RO) `id7_cockpit_plus` | 0.9.31 | Hyperionism's Cockpit+ 0.9.29 + English by default, Romanian, the cluster map kept during phone calls |
 | `cluster-render` | 2.9.11 | from Hyperionism's v0.9.29 release |
 | `waze-on-cluster` | 2.9.8 | from Hyperionism's v0.9.29 release |
 | `cockpit-fullview` | 1.1.0 | from Hyperionism's v0.9.29 release |
